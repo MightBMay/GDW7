@@ -1,0 +1,91 @@
+OVDF v1.1
+WeaponStats, Assembly-CSharp
+
+# $9BA9hME5h195WFjWdUieCR
+Position: $root:1
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Damage"
+
+# $1fmyi1MCyn7XmkuH8fi9Z
+Position: $root:2
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Fire Rate"
+
+# $8fsA2JnpKfqFX4eMzPYF88
+Position: $root:3
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Spread & Projectiles"
+
+# $EpDKdXkAKL6TBQCnwZminv
+Position: $root:16
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Mag Size"
+
+# $NE1sXB34sxott3i2JZGZd5
+Position: $root:15
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Debug"
+
+# isDirty
+Position: $root:0
++ [UnityEngine.SpaceAttribute]
+	height = 16
+
+# damageFlatBonus
+Position: $9BA9hME5h195WFjWdUieCR:1
+
+# damageMultiplier
+Position: $9BA9hME5h195WFjWdUieCR:2
+
+# baseFireRate
+Position: $1fmyi1MCyn7XmkuH8fi9Z:0
++ [UnityEngine.SpaceAttribute]
+	height = 16
+
+# baseDamage
+Position: $9BA9hME5h195WFjWdUieCR:0
+
+# fireRateMultiplier
+Position: $1fmyi1MCyn7XmkuH8fi9Z:1
+
+# spreadMultiplier
+Position: $8fsA2JnpKfqFX4eMzPYF88:1
+
+# baseSpread
+Position: $8fsA2JnpKfqFX4eMzPYF88:0
+
+# baseMagSize
+Position: $EpDKdXkAKL6TBQCnwZminv:0
+
+# magSizeMultiplier
+Position: $EpDKdXkAKL6TBQCnwZminv:1
+
+# currentMagAmmo
+Position: $EpDKdXkAKL6TBQCnwZminv:2
+
+# magSize_MultiplierSources
+Position: $NE1sXB34sxott3i2JZGZd5:8
+
+# spread_MultiplierSources
+Position: $NE1sXB34sxott3i2JZGZd5:6
+
+# currentMagSize
+Position: $NE1sXB34sxott3i2JZGZd5:7
+
+# currentSpread
+Position: $NE1sXB34sxott3i2JZGZd5:5
+
+# fireRate_MultiplierSources
+Position: $NE1sXB34sxott3i2JZGZd5:4
+
+# currentDamage
+Position: $NE1sXB34sxott3i2JZGZd5:0
+
+# currentFireRate
+Position: $NE1sXB34sxott3i2JZGZd5:3
+
+# damage_MultiplierSources
+Position: $NE1sXB34sxott3i2JZGZd5:2
+
+# damage_FlatSources
+Position: $NE1sXB34sxott3i2JZGZd5:1

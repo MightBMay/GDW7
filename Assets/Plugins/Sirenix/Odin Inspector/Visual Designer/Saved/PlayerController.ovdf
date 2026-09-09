@@ -1,0 +1,98 @@
+OVDF v1.1
+PlayerController, Assembly-CSharp
+MetaGuid:e7600b6a1ff059a4ba2a5650f9b41b31
+
+# $RWR5t1kbpYzhe5mGaVe7hf
+Position: $root:0
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "General Movement"
+
+# $SsKaeQuF8hNnZQ3RVS1mzP
+Position: $root:32
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "References"
+
+# $S3XUoAN2TYQQsxyXPjiUvq
+Position: $root:1
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Jumping and Gravity"
+
+# $SPHCc5zv98vhRSdjZbBEFY
+Position: $root:2
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Mouse Look"
+
+# $N69EGTpyG4Hj4wngFhxsfj
+Position: $root:3
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Ground Detection"
+
+# $PEB6uFk7p8nHMYGiTvp7LU
+Position: $root:4
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Slope Handling"
+
+# $M9zaQjRH1rC8TFTvCpfXsc
+Position: $root:31
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	GroupName = "Step Handling"
+
+# cameraHolder
+Position: $SsKaeQuF8hNnZQ3RVS1mzP:0
+- [UnityEngine.HeaderAttribute]
+
+# walkSpeed
+Position: $RWR5t1kbpYzhe5mGaVe7hf:0
+
+# sprintSpeed
+Position: $RWR5t1kbpYzhe5mGaVe7hf:1
+
+# groundAcceleration
+Position: $RWR5t1kbpYzhe5mGaVe7hf:2
+
+# airControlMultiplier
+Position: $RWR5t1kbpYzhe5mGaVe7hf:3
+
+# playerInput
+Position: $SsKaeQuF8hNnZQ3RVS1mzP:1
+
+# jumpHeight
+Position: $S3XUoAN2TYQQsxyXPjiUvq:0
+
+# gravity
+Position: $S3XUoAN2TYQQsxyXPjiUvq:1
+
+# groundStickForce
+Position: $S3XUoAN2TYQQsxyXPjiUvq:2
+
+# maxLookAngle
+Position: $SPHCc5zv98vhRSdjZbBEFY:1
+
+# mouseSensitivity
+Position: $SPHCc5zv98vhRSdjZbBEFY:0
+
+# groundMask
+Position: $N69EGTpyG4Hj4wngFhxsfj:0
+
+# groundCheckDistance
+Position: $N69EGTpyG4Hj4wngFhxsfj:1
+
+# maxSlopeAngle
+Position: $PEB6uFk7p8nHMYGiTvp7LU:0
+- [UnityEngine.HeaderAttribute]
+
+# slideAcceleration
+Position: $PEB6uFk7p8nHMYGiTvp7LU:1
+
+# maxStepHeight
+Position: $M9zaQjRH1rC8TFTvCpfXsc:0
+- [UnityEngine.HeaderAttribute]
+
+# stepCheckDistance
+Position: $M9zaQjRH1rC8TFTvCpfXsc:1
+
+# stepClimbSpeed
+Position: $M9zaQjRH1rC8TFTvCpfXsc:3
+
+# lowerStepRayHeight
+Position: $M9zaQjRH1rC8TFTvCpfXsc:2

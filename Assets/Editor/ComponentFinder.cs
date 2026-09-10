@@ -312,7 +312,7 @@ public class ComponentTypeDropdown : AdvancedDropdown {
 
         foreach (string part in parts) {
             AdvancedDropdownItem next =
-                current.childList?.FirstOrDefault(
+                current.children?.FirstOrDefault(
                     child => child.name == part &&
                              !(child is ComponentDropdownItem)
                 );

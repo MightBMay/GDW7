@@ -8,6 +8,7 @@ using Sirenix.Serialization;
 using NUnit.Framework.Constraints;
 using System.Collections;
 using JetBrains.Annotations;
+using System.Xml.Schema;
 
 
 
@@ -35,19 +36,46 @@ public class WeaponBaseStats {
 
 }
 
+
 [System.Serializable]
-public class StatMultiplier {
+public abstract class StatBonus {
     public string label;
-    public float percentage;
+    public StatType statType;
+    public float bonusAmount;
     public int quantity;
+
+    public StatBonus(string label, StatType statType, float bonusAmount, int quantity) {
+        this.label = label;
+        this.statType = statType;
+        this.bonusAmount = bonusAmount;
+        this.quantity = quantity;
+    }
 }
 
-// seperate struct to make a clear distinction when we are using a flat vs multiplier bonus.
+// seperate class to make a clear distinction when we are using a flat vs multiplier bonus.
 [System.Serializable]
-public class StatFlatBonus {
-    public string label;
-    public int bonusAmount;
-    public int quantity;
+public class StatMultiplier : StatBonus {
+    
+
+
+    public StatMultiplier(string label, StatType statType, float percentage, int quantity) 
+        : base (label, statType, percentage, quantity){
+        this.label = label;
+        this.statType = statType;
+        this.bonusAmount = percentage;
+        this.quantity = quantity;
+    }
+}
+
+// seperate class to make a clear distinction when we are using a flat vs multiplier bonus.
+[System.Serializable]
+public class StatFlatBonus : StatBonus {
+
+
+    public StatFlatBonus(string label, StatType statType, int bonusAmount, int quantity)
+            : base(label, statType, bonusAmount, quantity) {
+
+    }
 }
 
 
@@ -164,18 +192,20 @@ public class WeaponStats : WeaponBaseStats
     int Recalculate_FlatBonus(Dictionary<string, StatFlatBonus> bonusSources)
     {
         int total = 0;
-        foreach (var source in bonusSources.Values) total += source.bonusAmount * source.quantity;
+        foreach (var source in bonusSources.Values) total += Mathf.RoundToInt(source.bonusAmount * source.quantity);
         return total;
     }
 
     float Recalculate_Multipler(Dictionary<string, StatMultiplier> multiplierSources)
     {
+        // the specific value of 0.3 makes it so after 10 stacks, you are gaining very close to 50% of the first stack's bonus. 
+        const float diminishingReturnPower = 0.3f;  // making the first 10 stacks the most important, and insentivising diversifying into other stats.
         float total = 1;
         foreach (var source in multiplierSources.Values)
         {
             float sourceBonus = 0; // this individual source starts at 0 bonus multiplier.
-            for (int i = 1; i <= source.quantity; i++) // for every stack of this source, add the bonus % / this stacks number 
-                sourceBonus += source.percentage / i; // to the source bonus. This applies deminishing returns. Each stack provides a less effective bonus then the last.
+            for (int i = 1; i <= source.quantity; i++) // for every stack of this source, add the bonus % / this stacks number to the source bonus, ^dRP to adjust the rate it scales.
+                sourceBonus += source.bonusAmount/ MathF.Pow(i, diminishingReturnPower); // this applies deminishing returns. Each stack provides a less effective bonus then the last.
             total *= 1 + sourceBonus;
         }
 
@@ -187,19 +217,18 @@ public class WeaponStats : WeaponBaseStats
     /// </summary>
     /// <param name="type"> What stat we are adding a bonus to (damage, fire rate, etc )</param>
     /// <param name="flatBonus"> The bonus we add to the chosen stat.</param>
-    public void AddBonus(StatType type, StatFlatBonus flatBonus)
+    public void AddBonus(StatFlatBonus flatBonus)
     {
-        switch (type)
-        {
-            case StatType.Damage:
-                AddBonus(damage_FlatSources, flatBonus);
-                break;
-
-            case StatType.FireRate:
-            case StatType.Spread:
-            case StatType.MagSize:
-            default:
-                return;
+        Dictionary<string, StatFlatBonus> 
+            sources = flatBonus.statType switch {
+            StatType.Damage => damage_FlatSources,
+            StatType.FireRate => null, // null because these don't have flat sources.
+            StatType.Spread => null,
+            StatType.MagSize => null,
+            _ => null
+        };
+        if (sources != null) {
+            AddBonus(sources, flatBonus);
         }
     }
     /// <summary>
@@ -207,50 +236,30 @@ public class WeaponStats : WeaponBaseStats
     /// </summary>
     /// <param name="type"> What stat we are adding a bonus to (damage, fire rate, etc )</param>
     /// <param name="multBonus"> The bonus we add to the chosen stat.</param>
-    public void AddBonus(StatType type, StatMultiplier multBonus)
-    {
-        switch (type)
-        {
-            case StatType.Damage:
-                AddBonus(damage_MultiplierSources, multBonus);
-                break;
-
-            case StatType.FireRate:
-                AddBonus(fireRate_MultiplierSources, multBonus);
-                break;
-
-            case StatType.Spread:
-                AddBonus(spread_MultiplierSources, multBonus);
-                break;
-
-            case StatType.MagSize:
-                AddBonus(magSize_MultiplierSources, multBonus);
-                break;
-            default:
-                return;
+    public void AddBonus(StatMultiplier multBonus) {
+        Dictionary<string, StatMultiplier>
+            sources = multBonus.statType switch {
+                StatType.Damage => damage_MultiplierSources,
+                StatType.FireRate => fireRate_MultiplierSources,
+                StatType.Spread => spread_MultiplierSources,
+                StatType.MagSize => magSize_MultiplierSources,
+                _ => null
+            };
+        if(sources != null) {
+            AddBonus(sources, multBonus);
         }
     }
     /// <summary>
     /// Actually adds the stat bonus to the proper dictionary.<br/>
     /// If dictionary already contains a bonus with the same label, it will increment the quantity instead.
     /// </summary>
-    private void AddBonus(Dictionary<string, StatFlatBonus> dict, StatFlatBonus newBonus)
-    {
+    private void AddBonus<T>(Dictionary<string, T> dict , T newBonus) where T : StatBonus {
         string label = newBonus.label;
-        if (dict.ContainsKey(label)) dict[label].quantity++;
-        else dict.Add(label, newBonus);
-    }
 
-    /// <summary>
-    /// Actually adds the stat bonus to the proper dictionary.<br/>
-    /// If dictionary already contains a bonus with the same label, it will increment the quantity instead.
-    /// </summary>
-    private void AddBonus(Dictionary<string, StatMultiplier> dict, StatMultiplier newBonus)
-    {
-        string label = newBonus.label;
-        if (dict.ContainsKey(label)) dict[label].quantity++;
-        else dict.Add(label, newBonus);
-        
+        if (dict.TryGetValue(label, out T existingBonus))
+            existingBonus.quantity++;
+        else
+            dict.Add(label, newBonus);
     }
 
 
@@ -343,9 +352,9 @@ public abstract class BaseWeaponCode : SerializedScriptableObject
     protected abstract void OnWeaponReload();
 
 
-    protected virtual void UpgradeWeapon(StatType type, StatFlatBonus flatBonus) => Stats.AddBonus(type, flatBonus);
+    protected virtual void UpgradeWeapon(StatFlatBonus flatBonus) => Stats.AddBonus(flatBonus);
 
-    protected virtual void UpgradeWeapon(StatType type, StatMultiplier multBonus) => Stats.AddBonus(type, multBonus);
+    protected virtual void UpgradeWeapon(StatMultiplier multBonus) => Stats.AddBonus(multBonus);
     
 
 

@@ -47,6 +47,7 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: -5300290988896805723}
   m_RendererFeatureMap: a51c9a806d9571b6
+  m_UseNativeRenderPass: 0
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -74,4 +75,3 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
-  m_TileOnlyMode: 0

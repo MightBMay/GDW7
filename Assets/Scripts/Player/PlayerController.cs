@@ -2,6 +2,7 @@ using Sirenix.OdinInspector;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Rigidbody-based first person controller with step climbing and slope walking limits.<br/>
@@ -135,12 +136,20 @@ public class PlayerController : MonoBehaviour {
 
     //void QueueJump(InputAction.CallbackContext ctx) { jumpQueued = true; }
 
-    private void ApplyLook() {
-        transform.Rotate(Vector3.up * (lookDelta.x * mouseSensitivity));
+    [SerializeField] float yaw;
 
-        cameraPitch = Mathf.Clamp(cameraPitch - lookDelta.y * mouseSensitivity, -maxLookAngle, maxLookAngle);
+    private void ApplyLook() {
+        yaw += lookDelta.x * mouseSensitivity;
+        transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+
+        cameraPitch = Mathf.Clamp(
+            cameraPitch - lookDelta.y * mouseSensitivity,
+            -maxLookAngle,
+            maxLookAngle
+        );
+
         if (cameraHolder != null)
-            cameraHolder.localEulerAngles = new Vector3(cameraPitch, 0f, 0f);
+            cameraHolder.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
     private void CheckGround() {
@@ -169,13 +178,13 @@ public class PlayerController : MonoBehaviour {
         Vector3 feet = GetFeetPosition();
         float castDistance = capsule.radius + stepCheckDistance;
 
-        // A ray just above the feet finds anything tall enough to block walking.
+        // a ray just above the feet finds anything tall enough to block walking.
         Vector3 lowerOrigin = feet + Vector3.up * lowerStepRayHeight;
         bool blocked = Physics.Raycast(lowerOrigin, moveDir, castDistance, groundMask);
         if (!blocked) return;
 
-        // A second ray at the max step height. If it's clear, the obstacle is
-        // short enough to climb; if it also hits, it's treated as a real wall.
+        // a second ray at the max step height. If it's clear, the obstacle is
+        // short enough to climb.
         Vector3 upperOrigin = feet + Vector3.up * maxStepHeight;
         bool tooTall = Physics.Raycast(upperOrigin, moveDir, castDistance, groundMask);
         if (tooTall) return;
@@ -184,25 +193,24 @@ public class PlayerController : MonoBehaviour {
     }
 
     private void HandleMovement() {
-        Vector3 wishDir = transform.TransformDirection(new Vector3(moveInput.x, 0f, moveInput.y));
-        wishDir = Vector3.ClampMagnitude(wishDir, 1f);
+        Vector3 targetDir = transform.TransformDirection(new Vector3(moveInput.x, 0f, moveInput.y));
+        targetDir = Vector3.ClampMagnitude(targetDir, 1f);
 
         float targetSpeed = sprintHeld ? sprintSpeed : walkSpeed;
-        Vector3 targetVelocity = wishDir * targetSpeed;
+        Vector3 targetVelocity = targetDir * targetSpeed;
 
-        // On walkable ground, project the desired velocity onto the slope so
-        // movement follows the surface instead of fighting it.
+        // on walkable ground, project the desired velocity onto the slope so
+        // movement follows the surface instead of moving INTO it
         if (isGrounded && onWalkableSlope)
             targetVelocity = Vector3.ProjectOnPlane(targetVelocity, groundNormal);
 
         float accel = isGrounded ? groundAcceleration : groundAcceleration * airControlMultiplier;
 
-        Vector3 currentHorizontal = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        Vector3 newHorizontal = Vector3.MoveTowards(currentHorizontal, targetVelocity, accel * Time.fixedDeltaTime);
+        Vector3 currentVelocity = rb.linearVelocity;
+        Vector3 newVelocity = Vector3.MoveTowards(currentVelocity, targetVelocity, accel * Time.fixedDeltaTime);
+        rb.linearVelocity = newVelocity;
 
-        rb.linearVelocity = new Vector3(newHorizontal.x, rb.linearVelocity.y, newHorizontal.z);
-
-        // Standing on a slope steeper than the limit: slide back down it.
+        // standing on a slope steeper than the limit: slide back down it.
         if (isGrounded && !onWalkableSlope) {
             Vector3 slideDir = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized;
             rb.linearVelocity += slideDir * (slideAcceleration * Time.fixedDeltaTime);
@@ -210,7 +218,7 @@ public class PlayerController : MonoBehaviour {
     }
 
     private void HandleJump() {
-        // Jumping off a too-steep slope is disallowed, same as most FPS games.
+        // jumping off a toosteep slope is disallowed.
         if (jumpQueued && isGrounded && onWalkableSlope) {
             float jumpVelocity = Mathf.Sqrt(2f * -gravity * jumpHeight);
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpVelocity, rb.linearVelocity.z);
@@ -221,7 +229,8 @@ public class PlayerController : MonoBehaviour {
     private void ApplyGravity() {
         if (!isGrounded) {
             rb.linearVelocity += Vector3.up * (gravity * Time.fixedDeltaTime);
-        } else if (rb.linearVelocity.y < 0f) { // TO DO / DEBUG groud stick force is causing player to get stuck pretty frequently.
+        } else if (rb.linearVelocity.y < 0f) {
+            if (moveInput.sqrMagnitude < 0.1f) return; // if not inputting movement, dont stick to ground.
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, -groundStickForce, rb.linearVelocity.z);
         }
     }

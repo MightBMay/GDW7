@@ -89,7 +89,7 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _Attenuation: 2.12
+    - _Attenuation: 1.73
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
@@ -101,7 +101,7 @@ Material:
     - _Depth_Edge_Max: 0.00043
     - _Depth_Edge_Strength: 0.0001
     - _Depth_Edge_min: 0.0001
-    - _Depth_Outline_Thickness: 0.01
+    - _Depth_Outline_Thickness: 0.00553
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -143,8 +143,8 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Edge_1s: {r: 0.8, g: 0.6, b: 0.2, a: 0}
-    - _Edge_2s: {r: 0.6, g: 0.3, b: 0, a: 0}
+    - _Edge_1s: {r: 0.6, g: 0.4, b: 0.1, a: 0}
+    - _Edge_2s: {r: 0.5, g: 0.2, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Outline_Colour: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

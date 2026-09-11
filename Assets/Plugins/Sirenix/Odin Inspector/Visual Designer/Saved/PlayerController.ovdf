@@ -8,7 +8,7 @@ Position: $root:0
 	GroupName = "General Movement"
 
 # $SsKaeQuF8hNnZQ3RVS1mzP
-Position: $root:32
+Position: $root:31
 + [Sirenix.OdinInspector.FoldoutGroupAttribute]
 	GroupName = "References"
 
@@ -33,7 +33,7 @@ Position: $root:4
 	GroupName = "Slope Handling"
 
 # $M9zaQjRH1rC8TFTvCpfXsc
-Position: $root:31
+Position: $root:30
 + [Sirenix.OdinInspector.FoldoutGroupAttribute]
 	GroupName = "Step Handling"
 
@@ -96,3 +96,7 @@ Position: $M9zaQjRH1rC8TFTvCpfXsc:3
 
 # lowerStepRayHeight
 Position: $M9zaQjRH1rC8TFTvCpfXsc:2
+
+# yaw
+Position: $SPHCc5zv98vhRSdjZbBEFY:2
++ [Sirenix.OdinInspector.ReadOnlyAttribute]

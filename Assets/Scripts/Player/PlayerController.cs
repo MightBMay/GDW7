@@ -74,7 +74,7 @@ public class PlayerController : MonoBehaviour {
     public bool IsGrounded => isGrounded;
     public bool IsSprinting => sprintHeld && moveInput.sqrMagnitude > 0.01f;
 
-    PlayerInputActions playerInput;
+    internal PlayerInputActions playerInput;
 
     private void Awake() {
 

@@ -17,22 +17,25 @@ using System.Xml.Schema;
 public class WeaponBaseStats {
 
     [Tooltip("How much base damage the weapon deals")]
-    [SerializeField] public int baseDamage;
+    [SerializeField] protected int baseDamage;
 
 
 
     [Tooltip("How many bullets per second the base weapon can fire.")]
-    [SerializeField] public float baseFireRate;
+    [SerializeField] protected float baseFireRate;
 
 
 
     [Tooltip("The base accuracy spread (degrees) x/y of the weapon.")]
-    [SerializeField] public Vector2 baseSpread;
+    [SerializeField] protected Vector2 baseSpread;
 
 
 
     [Tooltip("The base magazine size for this weapon.")]
-    [SerializeField] public int baseMagSize;
+    [SerializeField] protected int baseMagSize;
+
+    [Tooltip("The base reload speed for this weapon.")]
+    [SerializeField] protected float reloadSpeed;
 
 }
 
@@ -55,11 +58,11 @@ public abstract class StatBonus {
 // seperate class to make a clear distinction when we are using a flat vs multiplier bonus.
 [System.Serializable]
 public class StatMultiplier : StatBonus {
-    
 
 
-    public StatMultiplier(string label, StatType statType, float percentage, int quantity) 
-        : base (label, statType, percentage, quantity){
+
+    public StatMultiplier(string label, StatType statType, float percentage, int quantity)
+        : base(label, statType, percentage, quantity) {
         this.label = label;
         this.statType = statType;
         this.bonusAmount = percentage;
@@ -80,21 +83,18 @@ public class StatFlatBonus : StatBonus {
 
 
 [System.Serializable]
-public class WeaponStats : WeaponBaseStats
-{
+public class WeaponStats : WeaponBaseStats {
 
     public bool isDirty = false;
 
 
 
-    [Sirenix.OdinInspector.ReadOnly, SerializeField] int currentDamage = 0;
+    [Sirenix.OdinInspector.ReadOnly, SerializeField] int currentDamage = -1;
     /// <summary>
     /// How much damage the weapon does.
     /// </summary>
-    public int Damage
-    {
-        get
-        {
+    public int Damage {
+        get {
             if (isDirty) RecalculateStats(); // recalc if dirty.
             return currentDamage;
         }
@@ -123,12 +123,10 @@ public class WeaponStats : WeaponBaseStats
     /// <summary>
     /// How many bullets are fired per second.
     /// </summary>
-    [Sirenix.OdinInspector.ReadOnly, SerializeField] float currentFireRate = 0;
+    [Sirenix.OdinInspector.ReadOnly, SerializeField] float currentFireRate = -1;
 
-    public float FireRate
-    {
-        get
-        {
+    public float FireRate {
+        get {
             if (isDirty) RecalculateStats(); // recalc if dirty.
             return currentFireRate;
         }
@@ -149,10 +147,8 @@ public class WeaponStats : WeaponBaseStats
     /// <summary>
     /// Maximum range a bullet can be offset from perfectly accurate (degrees). Split between X/Y axis.
     /// </summary>
-    public Vector2 Spread
-    {
-        get
-        {
+    public Vector2 Spread {
+        get {
             if (isDirty) RecalculateStats(); // recalc if dirty.
             return currentSpread;
         }
@@ -165,15 +161,13 @@ public class WeaponStats : WeaponBaseStats
     [SerializeField] float spreadMultiplier = 1;
 
 
-    [Sirenix.OdinInspector.ReadOnly, SerializeField] int currentMagSize = 0;
+    [Sirenix.OdinInspector.ReadOnly, SerializeField] int currentMagSize = -1;
 
     /// <summary>
     /// Maximum capacity for bullets in the magazine.
     /// </summary>
-    public int MagSize
-    {
-        get
-        {
+    public int MagSize {
+        get {
             if (isDirty) RecalculateStats(); // recalc if dirty.
             return currentMagSize;
         }
@@ -187,25 +181,41 @@ public class WeaponStats : WeaponBaseStats
 
 
 
+
+
+    [SerializeField] float baseReloadSpeed = 1;
+    [Sirenix.OdinInspector.ReadOnly, SerializeField] float currentReloadSpeed = -1;
+
+    public float ReloadSpeed {
+        get {
+            if (isDirty) RecalculateStats(); // recalc if dirty.
+            return currentReloadSpeed;
+        }
+    }
+
+    Dictionary<string, StatMultiplier> reloadSpeed_MultiplierSources = new();
+    [Tooltip("Multiplier for reload speed of this weapon.")]
+    [SerializeField] float reloadSpeedMultiplier = 1;
+
+
+
+
     // we fully recalculate the bonuses/ multipliers instead of just keeping a running total,
     // as it gives us the flexability to REMOVE bonuses later, if we want.
-    int Recalculate_FlatBonus(Dictionary<string, StatFlatBonus> bonusSources)
-    {
+    int Recalculate_FlatBonus(Dictionary<string, StatFlatBonus> bonusSources) {
         int total = 0;
         foreach (var source in bonusSources.Values) total += Mathf.RoundToInt(source.bonusAmount * source.quantity);
         return total;
     }
 
-    float Recalculate_Multipler(Dictionary<string, StatMultiplier> multiplierSources)
-    {
+    float Recalculate_Multipler(Dictionary<string, StatMultiplier> multiplierSources) {
         // the specific value of 0.3 makes it so after 10 stacks, you are gaining very close to 50% of the first stack's bonus. 
         const float diminishingReturnPower = 0.3f;  // making the first 10 stacks the most important, and insentivising diversifying into other stats.
         float total = 1;
-        foreach (var source in multiplierSources.Values)
-        {
+        foreach (var source in multiplierSources.Values) {
             float sourceBonus = 0; // this individual source starts at 0 bonus multiplier.
             for (int i = 1; i <= source.quantity; i++) // for every stack of this source, add the bonus % / this stacks number to the source bonus, ^dRP to adjust the rate it scales.
-                sourceBonus += source.bonusAmount/ MathF.Pow(i, diminishingReturnPower); // this applies deminishing returns. Each stack provides a less effective bonus then the last.
+                sourceBonus += source.bonusAmount / MathF.Pow(i, diminishingReturnPower); // this applies deminishing returns. Each stack provides a less effective bonus then the last.
             total *= 1 + sourceBonus;
         }
 
@@ -217,16 +227,16 @@ public class WeaponStats : WeaponBaseStats
     /// </summary>
     /// <param name="type"> What stat we are adding a bonus to (damage, fire rate, etc )</param>
     /// <param name="flatBonus"> The bonus we add to the chosen stat.</param>
-    public void AddBonus(StatFlatBonus flatBonus)
-    {
-        Dictionary<string, StatFlatBonus> 
+    public void AddBonus(StatFlatBonus flatBonus) {
+        Dictionary<string, StatFlatBonus>
             sources = flatBonus.statType switch {
-            StatType.Damage => damage_FlatSources,
-            StatType.FireRate => null, // null because these don't have flat sources.
-            StatType.Spread => null,
-            StatType.MagSize => null,
-            _ => null
-        };
+                StatType.Damage => damage_FlatSources,
+                StatType.FireRate => null, // null because these don't have flat sources.
+                StatType.Spread => null,
+                StatType.MagSize => null,
+                StatType.ReloadSpeed => null,
+                _ => null
+            };
         if (sources != null) {
             AddBonus(sources, flatBonus);
         }
@@ -243,9 +253,10 @@ public class WeaponStats : WeaponBaseStats
                 StatType.FireRate => fireRate_MultiplierSources,
                 StatType.Spread => spread_MultiplierSources,
                 StatType.MagSize => magSize_MultiplierSources,
+                StatType.ReloadSpeed => reloadSpeed_MultiplierSources,
                 _ => null
             };
-        if(sources != null) {
+        if (sources != null) {
             AddBonus(sources, multBonus);
         }
     }
@@ -253,7 +264,7 @@ public class WeaponStats : WeaponBaseStats
     /// Actually adds the stat bonus to the proper dictionary.<br/>
     /// If dictionary already contains a bonus with the same label, it will increment the quantity instead.
     /// </summary>
-    private void AddBonus<T>(Dictionary<string, T> dict , T newBonus) where T : StatBonus {
+    private void AddBonus<T>(Dictionary<string, T> dict, T newBonus) where T : StatBonus {
         string label = newBonus.label;
 
         if (dict.TryGetValue(label, out T existingBonus))
@@ -264,8 +275,7 @@ public class WeaponStats : WeaponBaseStats
 
 
 
-    public void RecalculateStats()
-    {
+    public void RecalculateStats() {
 
 
         // we recalculate all bonuses as this gives us the flexibility to REMOVE bonuses
@@ -279,83 +289,175 @@ public class WeaponStats : WeaponBaseStats
 
         magSizeMultiplier = Recalculate_Multipler(magSize_MultiplierSources);
 
+        reloadSpeedMultiplier = Recalculate_Multipler(reloadSpeed_MultiplierSources);
+
+
         currentDamage = Mathf.RoundToInt(baseDamage * damageMultiplier) + damageFlatBonus;
         currentFireRate = baseFireRate * fireRateMultiplier;
         currentSpread = baseSpread * spreadMultiplier;
         currentMagSize = Mathf.RoundToInt(baseMagSize * magSizeMultiplier);
+        currentReloadSpeed = baseReloadSpeed * reloadSpeedMultiplier;
     }
 
 
 }
 
 
-[Serializable] public enum StatType{
-    Damage, 
+[Serializable]
+public enum StatType {
+    Damage,
     FireRate,
     Spread,
     MagSize,
+    ReloadSpeed,
 
 }
 
 [System.Serializable]
 [CreateAssetMenu(menuName = "Weapon/New Weapon")]
-public abstract class BaseWeaponCode : SerializedScriptableObject
-{
-    [SerializeField] WeaponStats Stats;
+public abstract class BaseWeaponCode : SerializedScriptableObject {
+    [SerializeField] protected WeaponStats Stats;
 
     Coroutine reloadRoutine = null; // "manually" time the reload with a coroutine.
                                     // Eventually replace this with an animation with events so it aligns with the visual
 
+    protected Transform playerTransform;
+    protected Player player;
+
+    static protected int enemyLayerMask;
+    private void OnEnable() {
+        enemyLayerMask = LayerMask.GetMask("Enemy");
+        camTransform   = Camera.main.transform;
+    }
+
+    static protected Transform camTransform;
+
+    [SerializeField] protected int currentMagAmmo = 0;
+
+
+    public void SetPlayer(Player newPlayer) {
+        player = newPlayer;
+        playerTransform = newPlayer.transform;
+
+    }
+
+    public virtual void UpgradeWeapon(StatFlatBonus flatBonus) {
+        SetWeaponDirty();
+        Stats.AddBonus(flatBonus);
+    }
+
+    public virtual void UpgradeWeapon(StatMultiplier multBonus) {
+        SetWeaponDirty();
+        Stats.AddBonus(multBonus);
+
+
+    }
+
     public void SetWeaponDirty() { Stats.isDirty = true; }
 
-    public void DirtyCheck()
-    {
-        if (Stats.isDirty)
-        {
+    public void DirtyCheck() {
+        if (Stats.isDirty) {
             Stats.RecalculateStats();
             Stats.isDirty = false;
         }
     }
 
 
-    public void FireWeapon()
-    {
-
-        DirtyCheck();
-        OnWeaponFired();
-    }
-
-    public void ReloadWeapon()
-    {
-        DirtyCheck();
-        // if(reloadRoutine == null)   reloadRoutine = StartCoroutine(ReloadCoroutine);       // <<<--- Need to figure out the best place to get a reference to a gameobject,
-        // "manually" time the reload with a coroutine.                                      //        to call StartCoroutine from, as we can't on scriptables.
-        // Eventually replace this with an animation with events so it aligns with the visual
-    }
-
-    public void CancelReload()
-    {
-        //StopCoroutine(reloadRoutine);
-    }
-
-    IEnumerator ReloadCoroutine(float duration)
-    {
-        yield return new WaitForSeconds(duration);
-
-        //currentMagAmmo = Stats.MagSize;
-        reloadRoutine = null;
-
-    }
 
 
     protected abstract void OnWeaponFired();
     protected abstract void OnWeaponReload();
 
 
-    protected virtual void UpgradeWeapon(StatFlatBonus flatBonus) => Stats.AddBonus(flatBonus);
+    /*
+     
+     Weapon Firing Pipeline / instructions.
 
-    protected virtual void UpgradeWeapon(StatMultiplier multBonus) => Stats.AddBonus(multBonus);
-    
+
+    Call FireWeapon() when mouse is clicked.
+
+
+    When making new weapons, override OnWeaponFired() to :
+    - Call GetShotDirection()
+    - Call FireRaycast()
+
+    if FireRaycast returns != null, 
+        if(TryGetComponent<HitboxData>(out HitboxData hitbox))
+            hitbox.owner.TakeDamage(Stats.currentDamage * hitbox.damageMultiplier)
+
+    */
+
+    public void FireWeapon() {
+
+        DirtyCheck();
+        if (currentMagAmmo > 0) {
+            OnWeaponFired();
+            currentMagAmmo--; 
+        }
+        if(currentMagAmmo<=0) // if the firing of the weapon just brought us to or below 0 ammo, reload automatically.
+            ReloadWeapon();
+
+    }
+
+    public void ReloadWeapon() {
+        DirtyCheck();
+        if (reloadRoutine == null)   // player is used here as we need a gameobject/mono script to call startcoroutine.      
+            reloadRoutine = player.StartCoroutine(ReloadCoroutine(Stats.ReloadSpeed));
+        // "manually" time the reload with a coroutine.                                    
+        // eventually replace this with an animation with events so it aligns with the visual.
+    }
+
+    public void CancelReload() {
+        player.StopCoroutine(reloadRoutine);
+    }
+
+    IEnumerator ReloadCoroutine(float duration) {
+        yield return new WaitForSeconds(duration);
+        currentMagAmmo = Stats.MagSize;
+        reloadRoutine = null;
+
+    }
+
+
+
+    /// <summary>
+    /// Apply spread to the Camera's forward vector to get a direction for our shots.
+    /// </summary>
+    /// <param name="spread"> amount of spread (degrees) to spread the shot by.</param>
+    /// <param name="fixedSpread"> when true, will rotate the shot direction by exactly <paramref name="spread"/>, instead of randomly from the range -/+ spread</param>
+    protected Vector3 GetShotDirection(Vector2 spread, bool fixedSpread = false) {
+
+        float offsetX, offsetY;
+
+        if (fixedSpread) {
+            offsetX = spread.x;
+            offsetY = spread.y;
+        } else {
+            offsetX = UnityEngine.Random.Range(-spread.x, spread.x);
+            offsetY = UnityEngine.Random.Range(-spread.y, spread.y);
+        }
+
+        // rotate cam.forward by the offset angles around the camera's local right/up axes
+        Quaternion spreadRotation = Quaternion.AngleAxis(offsetY, camTransform.up) *
+                                     Quaternion.AngleAxis(offsetX, camTransform.right);
+
+        return spreadRotation * camTransform.forward;
+
+    }
+
+    /// <summary>
+    /// Fires a raycast in <paramref name="direction"/>, for <paramref name="distance"/> units, and returns the Collider on the Enemy layer if it hits one.
+    /// </summary>
+    /// <param name="direction"></param>
+    /// <param name="distance"></param>
+    /// <returns></returns>
+    protected Collider FireRaycast(Vector3 direction, float distance) {
+
+        if (Physics.Raycast(camTransform.position, direction, out RaycastHit hit, distance, enemyLayerMask))
+            return hit.collider;
+        return null;
+    }
+
 
 
 }

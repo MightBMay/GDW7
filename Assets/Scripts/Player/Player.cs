@@ -1,11 +1,12 @@
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
 
 
-public class Player : MonoBehaviour {
+public class Player : MonoBehaviour, IDamageable {
 
 
 
@@ -20,6 +21,10 @@ public class Player : MonoBehaviour {
     [FoldoutGroup("References"), SerializeField] ResourceBar healthBar;
 
 
+    [SerializeField] PlayerController playerController;
+    [SerializeField] BaseWeaponCode weapon;
+
+    public int CurrentHealth => curHp;
 
     /// <summary>
     /// Deal damage to the player equal to <paramref name="amount"/>
@@ -38,6 +43,24 @@ public class Player : MonoBehaviour {
         if (healthBar == null) return;
         healthBar.UpdateValue(amount, curHp, maxHp);
     }
+
+
+
+    private void Awake() {
+        if(playerController == null) GetComponentInChildren<PlayerController>();
+        if(weapon != null )weapon.SetPlayer(this);
+    }
+
+    void OnEnable() {
+        if(playerController!= null) playerController.playerInput.Player.Attack.performed += OnFireWeapon;
+    }
+
+    void OnDisable() {
+        if (playerController != null) playerController.playerInput.Player.Attack.performed -= OnFireWeapon;
+    }
+
+    void OnFireWeapon(InputAction.CallbackContext ctx) => weapon.FireWeapon();
+
 
 
 #if UNITY_EDITOR // these are editor only utiltiy functions, so exclude from builds.

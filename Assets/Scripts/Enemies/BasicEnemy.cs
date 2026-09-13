@@ -2,55 +2,88 @@ using UnityEngine;
 using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using System;
-public class BasicEnemy : MonoBehaviour, IDamageable
+using UnityEngine.AI;
+using Unity.VisualScripting;
+using System.Threading;
+
+
+// capsule collider is used to prevent enemies from pathing through eachother. 
+[RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody), typeof(NavMeshAgent))]
+public class Enemy : MonoBehaviour, IDamageable
 {
 
 
-    [SerializeField] protected int curHealth;
+    
+
+    [FoldoutGroup("Enemy Stats"), SerializeField] protected int curHealth;
     public int CurrentHealth => curHealth;
 
-    [SerializeField] protected int maxHealth;
+    [FoldoutGroup("Enemy Stats"), SerializeField] protected int maxHealth;
     public int MaxHealth => maxHealth;
 
-#if UNITY_EDITOR
-    [Button("Heal To Full")]
-    void HealToFull() {
-        int healAmount = maxHealth - curHealth;
-        curHealth = maxHealth;
-        healthbar.UpdateValue(healAmount, curHealth, maxHealth);
+
+
+
+
+    [FoldoutGroup("References"), SerializeField] protected List<HitboxData> hitboxes;
+    [FoldoutGroup("References"), SerializeField] protected ResourceBar healthbar;
+    [FoldoutGroup("References"), SerializeField] NavMeshAgent navAgent;
+    
+
+    // if the player moved less then N units since the last SetMoveDestination() call, ignore it.
+    readonly float minRecalculationDistance = 0.5f;
+    static float navMeshMinRecalculationDistance = -1; // minRecalculation is cached this way so that we only ever calculate it a single time.
+    public virtual float MinRecalculationDistance {
+        get { 
+            if (navMeshMinRecalculationDistance < 0) 
+                navMeshMinRecalculationDistance = minRecalculationDistance * minRecalculationDistance;
+            return navMeshMinRecalculationDistance;
+        }
     }
 
-#endif
-    [SerializeField] protected ResourceBar healthbar;
+    protected Vector3 lastSetDestination = Vector2.zero;
+    public virtual void SetMoveDestination(Vector3 newDestination) {
+        if (navAgent == null) return;
+
+        float distSQ = (newDestination - lastSetDestination).sqrMagnitude;
+
+
+        if (distSQ < MinRecalculationDistance) return;
+
+
+        navAgent.SetDestination(newDestination);
+        lastSetDestination = newDestination;
+        
+    }
+
+
 #if UNITY_EDITOR
-    [Button("TakeDamage")]
+    [PropertyOrder(-2), Button("Heal To Full")]
+    void HealToFull() => Heal(maxHealth - curHealth);
+
 #endif
 
-    public void TakeDamage(int amount) {
+
+    public virtual void TakeDamage(int amount) {
         curHealth -= amount;
-        healthbar.UpdateValue(-amount, curHealth, maxHealth);
+        if(healthbar != null)
+            healthbar.UpdateValue(-amount, curHealth, maxHealth);
     }
-    public void Heal(int amount) {
+    public virtual void Heal(int amount) {
         curHealth += amount;
-        healthbar.UpdateValue(amount, curHealth, maxHealth);
+        if (healthbar != null)
+            healthbar?.UpdateValue(amount, curHealth, maxHealth);
     }
 
 
-    public void OnEnemyKill() {
-  
+    public virtual void OnEnemyKill() {
+        EnemyManager.instance.RemoveEnemy(this);
+
+        // give the player money or wtv here as well.
     }
-
-
-    static protected Transform playerTransform;
-
-
-
-    [SerializeField] protected List<HitboxData> hitboxes;
 
 
     void Awake() {
-        // assign player target the first time we spawn an enemy.
-        if (playerTransform == null) playerTransform = FindFirstObjectByType<PlayerController>().transform;
 
         foreach (var hitbox in hitboxes) hitbox.owner = this;
     }

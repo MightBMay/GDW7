@@ -325,10 +325,7 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
     protected Player player;
 
     static protected int enemyLayerMask;
-    private void OnEnable() {
-        enemyLayerMask = LayerMask.GetMask("Enemy");
-        camTransform   = Camera.main.transform;
-    }
+
 
     static protected Transform camTransform;
 
@@ -338,6 +335,9 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
     public void SetPlayer(Player newPlayer) {
         player = newPlayer;
         playerTransform = newPlayer.transform;
+
+        enemyLayerMask = LayerMask.GetMask("Enemy");
+        camTransform = Camera.main.transform;
 
     }
 

@@ -98,17 +98,17 @@ Material:
     - _Cross_Hatch_Brightness: 1
     - _Cull: 2
     - _Cutoff: 0.5
-    - _Depth_Edge_Max: 0.00043
-    - _Depth_Edge_Strength: 0.0001
-    - _Depth_Edge_min: 0.0001
-    - _Depth_Outline_Thickness: 0.00553
+    - _Depth_Edge_Max: 0.00181
+    - _Depth_Edge_Strength: 0.0005
+    - _Depth_Edge_min: 0.00087
+    - _Depth_Outline_Thickness: 0.0025
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _Edge_Strength: 1
-    - _Edge_max: 0.62
-    - _Edge_min: 0.45
+    - _Edge_max: 3
+    - _Edge_min: 0
     - _EnvironmentReflections: 1
     - _Float: 0
     - _Float_1: 1000
@@ -124,7 +124,7 @@ Material:
     - _Max_outline_dist: 100
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _Outline_Thickness: 0.005
+    - _Outline_Thickness: 0.00273
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0

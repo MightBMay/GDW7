@@ -35,7 +35,7 @@ public class WeaponBaseStats {
     [SerializeField] protected int baseMagSize;
 
     [Tooltip("The base reload speed for this weapon.")]
-    [SerializeField] protected float reloadSpeed;
+    [SerializeField] protected float baseReloadSpeed;
 
 }
 
@@ -139,6 +139,8 @@ public class WeaponStats : WeaponBaseStats {
     [Tooltip("Multiplicative fire rate increases for this weapon.")]
     [SerializeField] float fireRateMultiplier = 1;
 
+    WaitForSeconds fireRateWaitForSeconds; // Cached whenever we update the fire rate. Used in the firing coroutine to delay between each shot.
+    public WaitForSeconds FireRateWaitForSeconds => fireRateWaitForSeconds;
 
 
 
@@ -182,8 +184,6 @@ public class WeaponStats : WeaponBaseStats {
 
 
 
-
-    [SerializeField] float baseReloadSpeed = 1;
     [Sirenix.OdinInspector.ReadOnly, SerializeField] float currentReloadSpeed = -1;
 
     public float ReloadSpeed {
@@ -294,6 +294,7 @@ public class WeaponStats : WeaponBaseStats {
 
         currentDamage = Mathf.RoundToInt(baseDamage * damageMultiplier) + damageFlatBonus;
         currentFireRate = baseFireRate * fireRateMultiplier;
+        fireRateWaitForSeconds = new WaitForSeconds(1 / currentFireRate);
         currentSpread = baseSpread * spreadMultiplier;
         currentMagSize = Mathf.RoundToInt(baseMagSize * magSizeMultiplier);
         currentReloadSpeed = baseReloadSpeed * reloadSpeedMultiplier;
@@ -316,10 +317,16 @@ public enum StatType {
 [System.Serializable]
 [CreateAssetMenu(menuName = "Weapon/New Weapon")]
 public abstract class BaseWeaponCode : SerializedScriptableObject {
-    [SerializeField] protected WeaponStats Stats;
+    [SerializeField] protected WeaponStats stats;
+    [SerializeField] protected int currentMagAmmo = 0;
+    [SerializeField] protected CrosshairMode crosshairMode;
 
-    Coroutine reloadRoutine = null; // "manually" time the reload with a coroutine.
-                                    // Eventually replace this with an animation with events so it aligns with the visual
+    public WeaponStats Stats => stats;
+
+    [NonSerialized] Coroutine reloadRoutine = null; // "manually" time the reload with a coroutine.
+                                                    // Eventually replace this with an animation with events so it aligns with the visual
+
+    [NonSerialized] Coroutine fireRoutine = null; // handles the period between shots of this weapon.
 
     protected Transform playerTransform;
     protected Player player;
@@ -329,8 +336,15 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
 
     static protected Transform camTransform;
 
-    [SerializeField] protected int currentMagAmmo = 0;
+    protected virtual void OnEnable() {
+        currentMagAmmo = Stats.MagSize;
+    }
 
+
+    protected virtual void OnDisable() {
+        reloadRoutine = null;
+        fireRoutine = null;
+    }
 
     public void SetPlayer(Player newPlayer) {
         player = newPlayer;
@@ -343,22 +357,22 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
 
     public virtual void UpgradeWeapon(StatFlatBonus flatBonus) {
         SetWeaponDirty();
-        Stats.AddBonus(flatBonus);
+        stats.AddBonus(flatBonus);
     }
 
     public virtual void UpgradeWeapon(StatMultiplier multBonus) {
         SetWeaponDirty();
-        Stats.AddBonus(multBonus);
-
-
+        stats.AddBonus(multBonus);
     }
 
-    public void SetWeaponDirty() { Stats.isDirty = true; }
+    public void SetWeaponDirty() { stats.isDirty = true; }
 
     public void DirtyCheck() {
-        if (Stats.isDirty) {
-            Stats.RecalculateStats();
-            Stats.isDirty = false;
+        if (stats.isDirty) {
+            stats.RecalculateStats();
+            stats.isDirty = false;
+            player.UpdateCrosshair(Stats.Spread, crosshairMode);
+
         }
     }
 
@@ -388,21 +402,31 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
     */
 
     public void FireWeapon() {
+        if (fireRoutine != null) return; // if in the duration between shots (determined by fire rate) do not shoot.
 
         DirtyCheck();
         if (currentMagAmmo > 0) {
             OnWeaponFired();
-            currentMagAmmo--; 
+            fireRoutine = player.StartCoroutine(FireRateCoroutine(Stats.FireRateWaitForSeconds));
+            currentMagAmmo--;
         }
-        if(currentMagAmmo<=0) // if the firing of the weapon just brought us to or below 0 ammo, reload automatically.
+        if (currentMagAmmo <= 0) // if the firing of the weapon just brought us to or below 0 ammo, reload automatically.
             ReloadWeapon();
-
     }
+
+
+
+
+    IEnumerator FireRateCoroutine(WaitForSeconds wait) {
+        yield return wait;
+        fireRoutine = null;
+    }
+
 
     public void ReloadWeapon() {
         DirtyCheck();
         if (reloadRoutine == null)   // player is used here as we need a gameobject/mono script to call startcoroutine.      
-            reloadRoutine = player.StartCoroutine(ReloadCoroutine(Stats.ReloadSpeed));
+            reloadRoutine = player.StartCoroutine(ReloadCoroutine(stats.ReloadSpeed));
         // "manually" time the reload with a coroutine.                                    
         // eventually replace this with an animation with events so it aligns with the visual.
     }
@@ -413,7 +437,7 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
 
     IEnumerator ReloadCoroutine(float duration) {
         yield return new WaitForSeconds(duration);
-        currentMagAmmo = Stats.MagSize;
+        currentMagAmmo = stats.MagSize;
         reloadRoutine = null;
 
     }
@@ -427,19 +451,23 @@ public abstract class BaseWeaponCode : SerializedScriptableObject {
     /// <param name="fixedSpread"> when true, will rotate the shot direction by exactly <paramref name="spread"/>, instead of randomly from the range -/+ spread</param>
     protected Vector3 GetShotDirection(Vector2 spread, bool fixedSpread = false) {
 
-        float offsetX, offsetY;
 
-        if (fixedSpread) {
-            offsetX = spread.x;
-            offsetY = spread.y;
-        } else {
-            offsetX = UnityEngine.Random.Range(-spread.x, spread.x);
-            offsetY = UnityEngine.Random.Range(-spread.y, spread.y);
-        }
+        Vector2 halfSpread = spread * 0.5f;
+
+        Vector2 offset =
+            fixedSpread ?
+            halfSpread :
+            new Vector2(
+                UnityEngine.Random.Range(-halfSpread.x, halfSpread.x),
+                UnityEngine.Random.Range(-halfSpread.y, halfSpread.y)
+            );
+
+
+
 
         // rotate cam.forward by the offset angles around the camera's local right/up axes
-        Quaternion spreadRotation = Quaternion.AngleAxis(offsetY, camTransform.up) *
-                                     Quaternion.AngleAxis(offsetX, camTransform.right);
+        Quaternion spreadRotation = Quaternion.AngleAxis(offset.y, camTransform.up) *
+                                     Quaternion.AngleAxis(offset.x, camTransform.right);
 
         return spreadRotation * camTransform.forward;
 

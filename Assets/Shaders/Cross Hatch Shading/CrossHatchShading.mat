@@ -89,7 +89,7 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _Attenuation: 1.4
+    - _Attenuation: 2.51
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
@@ -120,7 +120,7 @@ Material:
     - _Hatch_Noise_2: 2.21
     - _Hatch_Voronoi_Angle: 20
     - _Hatch_Voronoi_Cell: 200
-    - _Hatch_Voronoi_Power: 10
+    - _Hatch_Voronoi_Power: 11.09
     - _Max_outline_dist: 100
     - _Metallic: 0
     - _OcclusionStrength: 1

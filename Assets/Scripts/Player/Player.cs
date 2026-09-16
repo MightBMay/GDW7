@@ -19,10 +19,12 @@ public class Player : MonoBehaviour, IDamageable {
 
 
     [FoldoutGroup("References"), SerializeField] ResourceBar healthBar;
+    [FoldoutGroup("References"), SerializeField] AdaptiveCrosshair crosshair;
 
 
     [SerializeField] PlayerController playerController;
     [SerializeField] BaseWeaponCode weapon;
+    public BaseWeaponCode Weapon => weapon;
 
     public int CurrentHealth => curHp;
 
@@ -48,18 +50,41 @@ public class Player : MonoBehaviour, IDamageable {
 
     private void Awake() {
         if(playerController == null) GetComponentInChildren<PlayerController>();
-        if(weapon != null )weapon.SetPlayer(this);
+        if(weapon != null ) weapon.SetPlayer(this);
     }
 
     void OnEnable() {
         if(playerController!= null) playerController.playerInput.Player.Attack.performed += OnFireWeapon;
+
     }
 
     void OnDisable() {
         if (playerController != null) playerController.playerInput.Player.Attack.performed -= OnFireWeapon;
     }
 
-    void OnFireWeapon(InputAction.CallbackContext ctx) => weapon.FireWeapon();
+
+    public void UpdateCrosshair(Vector2 newSpread) {
+        if (crosshair == null) return;
+        crosshair.TargetSpread = newSpread;
+
+    }
+
+    public void UpdateCrosshair(Vector2 newSpread, CrosshairMode mode) {
+        if (crosshair == null) return;
+
+        crosshair.TargetSpread = newSpread;
+        crosshair.Mode = mode;
+
+    }
+
+
+    void OnFireWeapon(InputAction.CallbackContext ctx) {
+        weapon.FireWeapon();
+
+        if (crosshair != null) 
+            crosshair.TargetSpread = weapon.Stats.Spread;            
+    }
+
 
 
 

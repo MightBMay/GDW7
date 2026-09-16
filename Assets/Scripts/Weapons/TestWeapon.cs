@@ -5,11 +5,11 @@ using UnityEngine;
 public class TestWeapon : BaseWeaponCode
 {
     protected override void OnWeaponFired() {
-        Vector3 direction = GetShotDirection(Stats.Spread);
+        Vector3 direction = GetShotDirection(stats.Spread);
         Collider hitboxCollider = FireRaycast(direction, 1000);
         if (hitboxCollider)
             if (hitboxCollider.TryGetComponent<HitboxData>(out HitboxData hitbox)) {
-                int damageAmount = Mathf.RoundToInt(Stats.Damage * hitbox.damageMultiplier);
+                int damageAmount = Mathf.RoundToInt(stats.Damage * hitbox.damageMultiplier);
                 hitbox.owner.TakeDamage(damageAmount);
 
 

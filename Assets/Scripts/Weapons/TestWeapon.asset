@@ -21,23 +21,23 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
-  Stats:
-    baseDamage: 100
+  stats:
+    baseDamage: 1
     baseFireRate: 1
-    baseSpread: {x: 0, y: 0}
-    baseMagSize: 10
-    reloadSpeed: 1
+    baseSpread: {x: 5, y: 5}
+    baseMagSize: 20
+    baseReloadSpeed: 1
     isDirty: 0
-    currentDamage: 100
+    currentDamage: 0
     damageFlatBonus: 0
     damageMultiplier: 1
-    currentFireRate: 1
+    currentFireRate: 0
     fireRateMultiplier: 1
-    currentSpread: {x: 0, y: 0}
+    currentSpread: {x: 5, y: 5}
     spreadMultiplier: 1
-    currentMagSize: 10
+    currentMagSize: 0
     magSizeMultiplier: 1
-    baseReloadSpeed: 1
-    currentReloadSpeed: 1
+    currentReloadSpeed: 0
     reloadSpeedMultiplier: 1
-  currentMagAmmo: 4
+  currentMagAmmo: 20
+  crosshairMode: 0

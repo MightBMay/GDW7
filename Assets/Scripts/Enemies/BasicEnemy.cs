@@ -68,6 +68,8 @@ public class Enemy : MonoBehaviour, IDamageable
         curHealth -= amount;
         if(healthbar != null)
             healthbar.UpdateValue(-amount, curHealth, maxHealth);
+
+        if (curHealth <= 0) OnEnemyKill();
     }
     public virtual void Heal(int amount) {
         curHealth += amount;

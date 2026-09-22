@@ -21,7 +21,7 @@ public class EnemyManager : MonoBehaviour {
 
     [SerializeField] EnemyDatabase enemyDatabase;
 
-
+    [Tooltip("How many enemies have their path recalculated per frame.")]
     [FoldoutGroup("Enemy NavMesh Updator"), SerializeField] float repathInterval;
     [FoldoutGroup("Enemy NavMesh Updator"), ReadOnly, SerializeField] List<Enemy> activeEnemies = new();
     [FoldoutGroup("Enemy NavMesh Updator"), ReadOnly, SerializeField] int currentIndex;
@@ -93,6 +93,10 @@ public class EnemyManager : MonoBehaviour {
             SpawnEnemyInternal(enemyName);
         }
     }
+
+
+
+    [Button("Spawn Enemy", DisplayParameters = true)]
 
     /// <summary>
     /// Spawns <paramref name="quantity"/> random enemies.

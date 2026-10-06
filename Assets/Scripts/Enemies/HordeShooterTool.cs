@@ -12,11 +12,22 @@ public class EnemyData
     public float baseDifficulty;
 }
 
+[Serializable]
+public class RoomData
+{
+    public RoomVolume roomVolume;
+    public bool canSpawn = false;
+}
+
 public class HordeShooterTool : MonoBehaviour
 {
     public List<EnemyData> enemyList = new List<EnemyData>();
     public float frequency;
     float timer = 0;
+
+    public GameObject roomPrefab;
+    public List<RoomData> roomList = new List<RoomData>();
+    int roomCount = 0;
 
     void Update()
     {
@@ -27,5 +38,17 @@ public class HordeShooterTool : MonoBehaviour
         }
 
         timer += Time.deltaTime;
+    }
+
+    private void OnValidate()
+    {
+        if (roomCount < roomList.Count)
+        {
+
+        }
+        else if (roomCount > roomList.Count)
+        {
+
+        }
     }
 }

@@ -51,3 +51,5 @@ MonoBehaviour:
     baseSpeed: 5
     baseDifficulty: 1
   frequency: 10
+  roomPrefab: {fileID: 215940283233136968, guid: f2ee08eddac7bec4cb522d63c5eecbcf, type: 3}
+  roomList: []

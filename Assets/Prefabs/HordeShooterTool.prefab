@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2061023680231843541}
   m_Layer: 0
   m_Name: HordeShooterTool
-  m_TagString: Untagged
+  m_TagString: HordeShooterTool
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52,4 +52,5 @@ MonoBehaviour:
     baseDifficulty: 1
   frequency: 10
   roomPrefab: {fileID: 215940283233136968, guid: f2ee08eddac7bec4cb522d63c5eecbcf, type: 3}
+  pointPrefab: {fileID: 8109414299897687502, guid: b81971b42e052c042b092d985e618348, type: 3}
   roomList: []

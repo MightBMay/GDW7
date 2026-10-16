@@ -25,9 +25,4 @@ public class RoomVolume : MonoBehaviour
             canSpawn = false;
         }
     }
-
-    public void SentDestroy()
-    {
-        Destroy(gameObject);
-    }
 }

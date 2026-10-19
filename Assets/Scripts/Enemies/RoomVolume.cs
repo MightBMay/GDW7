@@ -3,18 +3,43 @@ using UnityEngine;
 public class RoomVolume : MonoBehaviour
 {
     HordeShooterTool hSTool;
-    bool canSpawn = true;
+    bool isDefault = false;
+    string roomName;
+    int roomIndex;
+
 
     private void Start()
     {
         hSTool = FindAnyObjectByType<HordeShooterTool>();
+
+        roomName = gameObject.name;
     }
 
-    private void OnTriggerStay(Collider other)
+    public void SetRoomIndex(int index)
     {
-        if (other.CompareTag("Player"))
+        roomIndex = index;
+    }
+
+    public void IsRoomDefault(bool a)
+    {
+        isDefault = a;
+    }
+
+    public void ToggleThisRoomString()
+    {
+        hSTool.ToggleRoomByName(roomName);
+    }
+
+    public void ToggleThisRoomIndex()
+    {
+        hSTool.ToggleRoomByIndex(roomIndex);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") & !isDefault)
         {
-            canSpawn = true;
+            hSTool.ToggleRoomByIndex(roomIndex);
         }
     }
 
@@ -22,7 +47,7 @@ public class RoomVolume : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            canSpawn = false;
+            hSTool.ToggleRoomByIndex(roomIndex);
         }
     }
 }

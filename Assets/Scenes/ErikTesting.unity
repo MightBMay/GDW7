@@ -2388,8 +2388,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 132282673306951492, guid: 8e1bcbaf8f0970e4a9c492d7c716224e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8545531231314408137}
   m_SourcePrefab: {fileID: 100100000, guid: 8e1bcbaf8f0970e4a9c492d7c716224e, type: 3}
+--- !u!1 &8545531231314408136 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 132282673306951492, guid: 8e1bcbaf8f0970e4a9c492d7c716224e, type: 3}
+  m_PrefabInstance: {fileID: 8545531231314408135}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8545531231314408137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8545531231314408136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af856ed5aa290446976eb5a8aef2a97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  curHealth: 0
+  maxHealth: 0
+  hitboxes: []
+  healthbar: {fileID: 0}
+  navAgent: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -70,6 +70,8 @@ public class HordeShooterTool : MonoBehaviour
         public List<WaveData> waveList;
     }
     public List<RoundData> roundList = new List<RoundData>(); // A list of rounds
+    List<EnemyData> enemiesToSpawn = new List<EnemyData>(); // Temporary
+    int toSpawnInt = 0; // Temporary
     #endregion RoundVariables
 
     private void Start()
@@ -112,6 +114,10 @@ public class HordeShooterTool : MonoBehaviour
                 StartWave();
             }
         }
+        else
+        {
+            GetEnemyToSpawn();
+        }
 
         if (timer >= frequency)
         {
@@ -139,11 +145,20 @@ public class HordeShooterTool : MonoBehaviour
     {
         waveNum++;
         enemyTotal = 0;
+        toSpawnInt = 0;
 
         foreach (WaveEnemyData wEData in roundList[roundNum].waveList[waveNum].waveEnemyList)
         {
             enemyTotal += wEData.quantity;
+
+            enemiesToSpawn.Add(wEData.enemy);
         }
+    }
+
+    void GetEnemyToSpawn()
+    {
+        enemyToSpawn = enemiesToSpawn[toSpawnInt].enemyPrefab;
+        toSpawnInt++;
     }
 
     public void EnemyKilled()

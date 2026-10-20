@@ -1413,7 +1413,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6511,7 +6511,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11685,7 +11685,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16180,7 +16180,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21256,7 +21256,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 44245ab89240f51459a5077d7145c452, type: 3}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -33251,7 +33251,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -37817,9 +37817,85 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: enemyList.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: prevRoomList.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.data[0].canSpawn
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.data[0].isDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.data[0].roomVolume
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: prevRoomList.Array.data[0].canSpawn
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: prevRoomList.Array.data[0].isDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: prevRoomList.Array.data[0].roomVolume
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.data[0].quantity
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.data[0].enemy.baseSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.data[0].enemy.baseDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.data[0].enemy.baseHealth
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.data[0].enemy.enemyPrefab
+      value: 
+      objectReference: {fileID: 132282673306951492, guid: 8e1bcbaf8f0970e4a9c492d7c716224e, type: 3}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roundList.Array.data[0].waveList.Array.data[0].waveEnemyList.Array.data[0].enemy.baseDifficulty
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2409014880604856255, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: m_Name
       value: HordeShooterTool
+      objectReference: {fileID: 0}
+    - target: {fileID: 2409014880604856255, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38934,7 +39010,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -43739,7 +43815,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

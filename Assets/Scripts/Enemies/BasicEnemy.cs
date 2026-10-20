@@ -86,6 +86,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
 
     void Awake() {
+        if (hitboxes.Count <= 0) return;
 
         foreach (var hitbox in hitboxes) hitbox.owner = this;
     }

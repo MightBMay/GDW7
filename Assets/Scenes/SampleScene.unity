@@ -1021,7 +1021,7 @@ GameObject:
   m_Component:
   - component: {fileID: 128540289}
   - component: {fileID: 128540290}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Enemies
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1293,7 +1293,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 287800648}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Damage Number Container
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3105,6 +3105,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HordeShooterTool
       objectReference: {fileID: 0}
+    - target: {fileID: 2409014880604856255, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4479,7 +4483,7 @@ GameObject:
   - component: {fileID: 1786291003}
   - component: {fileID: 1786291002}
   - component: {fileID: 1786291005}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WorldCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4861,13 +4865,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 128540289}
     m_Modifications:
+    - target: {fileID: 1527123634289166691, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2216386467684497412, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2347146899547181236, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2361428887439875090, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
       propertyPath: m_Name
       value: Testing Dummy Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 2361428887439875090, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3354390120072642974, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4183280373629352148, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
       propertyPath: m_Speed
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4483528947460241267, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5311391648636158359, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989101305975050632, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: hitboxes.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6987195556397281047, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4909,7 +4945,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8936542362857510874, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+    - {fileID: 8457160450279214399, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+    - {fileID: 5993247203226476781, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+    - {fileID: 155828769911741259, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+    - {fileID: 177665614084463744, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+    - {fileID: 6725292301094706022, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

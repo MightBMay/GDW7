@@ -50,7 +50,23 @@ MonoBehaviour:
     baseDamage: 1
     baseSpeed: 5
     baseDifficulty: 1
+  - enemyPrefab: {fileID: 6150427568147654240, guid: a11bb69bd2536c642a5680f69367d378, type: 3}
+    baseHealth: 100
+    baseDamage: 1
+    baseSpeed: 5
+    baseDifficulty: 1
   frequency: 10
   roomPrefab: {fileID: 215940283233136968, guid: f2ee08eddac7bec4cb522d63c5eecbcf, type: 3}
   pointPrefab: {fileID: 8109414299897687502, guid: b81971b42e052c042b092d985e618348, type: 3}
   roomList: []
+  prevRoomList: []
+  roundList:
+  - waveList:
+    - waveEnemyList:
+      - enemy:
+          enemyPrefab: {fileID: 6150427568147654240, guid: a11bb69bd2536c642a5680f69367d378, type: 3}
+          baseHealth: 100
+          baseDamage: 0
+          baseSpeed: 5
+          baseDifficulty: 1
+        quantity: 10

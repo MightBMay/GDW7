@@ -11250,6 +11250,72 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &662035763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 662035766}
+  - component: {fileID: 662035765}
+  - component: {fileID: 662035764}
+  m_Layer: 0
+  m_Name: Foyer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &662035764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662035763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 214453b4096b4464f92ad7b3793fe739, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomVolume
+--- !u!65 &662035765
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662035763}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &662035766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662035763}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.5, y: 4.5, z: -0.1}
+  m_LocalScale: {x: 240.45006, y: 17.109, z: 132.96318}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1208508037}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &672200013 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0f4eac15909039944acca4ae4db6c2f1, type: 3}
@@ -37818,9 +37884,25 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
-      propertyPath: prevRoomList.Array.size
-      value: 0
+      propertyPath: roomList.Array.size
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: prevRoomList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.data[0].canSpawn
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.data[0].isDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      propertyPath: roomList.Array.data[0].roomVolume
+      value: 
+      objectReference: {fileID: 662035763}
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: prevRoomList.Array.data[0].canSpawn
       value: 1
@@ -37832,7 +37914,7 @@ PrefabInstance:
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: prevRoomList.Array.data[0].roomVolume
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 662035763}
     - target: {fileID: 2409014880604856255, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: m_Name
       value: HordeShooterTool
@@ -37843,9 +37925,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 439321749850668487, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 662035766}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+--- !u!4 &1208508037 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 439321749850668487, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
+  m_PrefabInstance: {fileID: 1208508036}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1278516899
 GameObject:
   m_ObjectHideFlags: 0

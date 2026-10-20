@@ -34,7 +34,7 @@ public class HordeShooterTool : MonoBehaviour
 
     GameObject enemyToSpawn;
     BoxCollider spawnVolume;
-    float maxSampleDistance = 1.0f;
+    float maxSampleDistance = 10.0f;
 
     //=======================================================================================================
     #region RoomVariables
@@ -106,6 +106,7 @@ public class HordeShooterTool : MonoBehaviour
                 }
                 else
                 {
+                    roundNum++;
                     StartRound();
                 }
             }
@@ -116,13 +117,12 @@ public class HordeShooterTool : MonoBehaviour
         }
         else
         {
-            GetEnemyToSpawn();
-        }
-
-        if (timer >= frequency)
-        {
-            SpawnEnemy(enemyToSpawn);
-            timer = 0;
+            if (timer >= frequency)
+            {
+                GetEnemyToSpawn();
+                SpawnEnemy(enemyToSpawn);
+                timer = 0;
+            }
         }
 
         timer += Time.deltaTime;
@@ -135,7 +135,6 @@ public class HordeShooterTool : MonoBehaviour
 
     void StartRound()
     {
-        roundNum++;
         waveNum = 0;
 
         StartWave();
@@ -143,22 +142,34 @@ public class HordeShooterTool : MonoBehaviour
 
     void StartWave()
     {
-        waveNum++;
         enemyTotal = 0;
         toSpawnInt = 0;
+
+        Debug.Log(roundList.Count);
+        Debug.Log(roundList[roundNum].waveList.Count);
+        Debug.Log(roundList[roundNum].waveList[waveNum].waveEnemyList.Count);
 
         foreach (WaveEnemyData wEData in roundList[roundNum].waveList[waveNum].waveEnemyList)
         {
             enemyTotal += wEData.quantity;
-
-            enemiesToSpawn.Add(wEData.enemy);
+            
+            for (int i = 0; i < wEData.quantity; i++)
+            {
+                enemiesToSpawn.Add(wEData.enemy);
+            }
         }
+        Debug.Log(enemiesToSpawn.Count);
+        waveNum++;
     }
 
     void GetEnemyToSpawn()
     {
-        enemyToSpawn = enemiesToSpawn[toSpawnInt].enemyPrefab;
         toSpawnInt++;
+
+        if (toSpawnInt < enemiesToSpawn.Count)
+        {
+            enemyToSpawn = enemiesToSpawn[toSpawnInt - 1].enemyPrefab;
+        }
     }
 
     public void EnemyKilled()

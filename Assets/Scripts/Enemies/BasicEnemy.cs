@@ -28,7 +28,13 @@ public class Enemy : MonoBehaviour, IDamageable
     [FoldoutGroup("References"), SerializeField] protected List<HitboxData> hitboxes;
     [FoldoutGroup("References"), SerializeField] protected ResourceBar healthbar;
     [FoldoutGroup("References"), SerializeField] NavMeshAgent navAgent;
-    
+
+    HordeShooterTool hSTool;
+
+    private void Start()
+    {
+        hSTool = FindAnyObjectByType<HordeShooterTool>();
+    }
 
     // if the player moved less then N units since the last SetMoveDestination() call, ignore it.
     readonly float minRecalculationDistance = 0.5f;
@@ -79,6 +85,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
 
     public virtual void OnEnemyKill() {
+        hSTool.EnemyKilled();
+        Destroy(gameObject);
         EnemyManager.instance.RemoveEnemy(this);
 
         // give the player money or wtv here as well.

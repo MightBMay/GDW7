@@ -55,7 +55,7 @@ MonoBehaviour:
     baseDamage: 1
     baseSpeed: 5
     baseDifficulty: 1
-  frequency: 10
+  frequency: 2
   roomPrefab: {fileID: 215940283233136968, guid: f2ee08eddac7bec4cb522d63c5eecbcf, type: 3}
   pointPrefab: {fileID: 8109414299897687502, guid: b81971b42e052c042b092d985e618348, type: 3}
   roomList: []
@@ -69,4 +69,4 @@ MonoBehaviour:
           baseDamage: 0
           baseSpeed: 5
           baseDifficulty: 1
-        quantity: 10
+        quantity: 100

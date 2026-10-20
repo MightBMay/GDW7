@@ -147,8 +147,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4af856ed5aa290446976eb5a8aef2a97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  curHealth: 0
-  maxHealth: 0
+  curHealth: 100
+  maxHealth: 100
   hitboxes: []
   healthbar: {fileID: 0}
   navAgent: {fileID: 0}

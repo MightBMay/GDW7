@@ -5958,7 +5958,7 @@ MonoBehaviour:
   m_CameraType: 0
   m_Cameras:
   - {fileID: 109286271}
-  m_RendererIndex: -1
+  m_RendererIndex: 1
   m_VolumeLayerMask:
     serializedVersion: 2
     m_Bits: 1
@@ -21322,7 +21322,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bfbca6cf362820946a968c42518431a5, type: 2}
+  - {fileID: 2100000, guid: 151edc71cf3f47f4a904892c277b9266, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

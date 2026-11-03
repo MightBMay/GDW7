@@ -28,16 +28,16 @@ MonoBehaviour:
     baseMagSize: 20
     baseReloadSpeed: 1
     isDirty: 0
-    currentDamage: 0
+    currentDamage: 1
     damageFlatBonus: 0
     damageMultiplier: 1
-    currentFireRate: 0
+    currentFireRate: 1
     fireRateMultiplier: 1
     currentSpread: {x: 5, y: 5}
     spreadMultiplier: 1
-    currentMagSize: 0
+    currentMagSize: 20
     magSizeMultiplier: 1
-    currentReloadSpeed: 0
+    currentReloadSpeed: 1
     reloadSpeedMultiplier: 1
   currentMagAmmo: 20
   crosshairMode: 0

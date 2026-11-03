@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7675784985004380616}
   - component: {fileID: -865531457621212381}
   - component: {fileID: 5275391135033957581}
+  - component: {fileID: 6486821268393919936}
   m_Layer: 0
   m_Name: TempEnemy
   m_TagString: Untagged
@@ -134,6 +135,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMoveToTarget
   goal: {fileID: 0}
+--- !u!114 &6486821268393919936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132282673306951492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af856ed5aa290446976eb5a8aef2a97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  curHealth: 100
+  maxHealth: 100
+  hitboxes: []
+  healthbar: {fileID: 0}
+  navAgent: {fileID: 0}
 --- !u!1 &495938470028635371
 GameObject:
   m_ObjectHideFlags: 0

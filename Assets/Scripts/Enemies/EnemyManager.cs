@@ -23,7 +23,7 @@ public class EnemyManager : MonoBehaviour {
 
     [Tooltip("How many enemies have their path recalculated per frame.")]
     [FoldoutGroup("Enemy NavMesh Updator"), SerializeField] float repathInterval;
-    [FoldoutGroup("Enemy NavMesh Updator"), ReadOnly, SerializeField] List<Enemy> activeEnemies = new();
+    [FoldoutGroup("Enemy NavMesh Updator"), SerializeField] public List<Enemy> activeEnemies = new();
     [FoldoutGroup("Enemy NavMesh Updator"), ReadOnly, SerializeField] int currentIndex;
     [FoldoutGroup("Enemy NavMesh Updator"), SerializeField] Transform playerTransform;
 

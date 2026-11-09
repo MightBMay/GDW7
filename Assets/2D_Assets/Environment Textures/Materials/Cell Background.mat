@@ -39,7 +39,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
+<<<<<<< HEAD
         m_Texture: {fileID: 2800000, guid: 7578ee66b2e35464bb3602211778100c, type: 3}
+=======
+        m_Texture: {fileID: 2800000, guid: f2219060a06d27c4394d3aa5666dfeee, type: 3}
+>>>>>>> Level-Graybox
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -63,7 +67,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
+<<<<<<< HEAD
         m_Texture: {fileID: 2800000, guid: 7578ee66b2e35464bb3602211778100c, type: 3}
+=======
+        m_Texture: {fileID: 2800000, guid: f2219060a06d27c4394d3aa5666dfeee, type: 3}
+>>>>>>> Level-Graybox
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -119,7 +127,11 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+<<<<<<< HEAD
     - _Smoothness: 1
+=======
+    - _Smoothness: 0.5
+>>>>>>> Level-Graybox
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1

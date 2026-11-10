@@ -543,6 +543,10 @@ MonoBehaviour:
   - {fileID: 5907749599655960856}
   healthbar: {fileID: 5989517184416331023}
   navAgent: {fileID: 9066277729390324344}
+  deathSFX:
+  - {fileID: 8300000, guid: 153334fc803a99245ad350d9fa3c638f, type: 3}
+  - {fileID: 8300000, guid: bac2d558fe3994446a011fb7eb38c0d1, type: 3}
+  - {fileID: 8300000, guid: 4d9eeee1dc98edb458c63979ceb73dd8, type: 3}
 --- !u!114 &5907749599655960856
 MonoBehaviour:
   m_ObjectHideFlags: 0

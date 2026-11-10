@@ -1,32 +1,27 @@
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
-
-
 public class Player : MonoBehaviour, IDamageable {
-
-
-
-
 
     [FoldoutGroup("Stats")]
     [FoldoutGroup("Stats/Health"), SerializeField] int curHp;
     [FoldoutGroup("Stats/Health"), SerializeField] int maxHp;
 
-
-
     [FoldoutGroup("References"), SerializeField] ResourceBar healthBar;
     [FoldoutGroup("References"), SerializeField] AdaptiveCrosshair crosshair;
-
 
     [SerializeField] PlayerController playerController;
     [SerializeField] BaseWeaponCode weapon;
     public BaseWeaponCode Weapon => weapon;
 
     public int CurrentHealth => curHp;
+
+    [FoldoutGroup("Player SFX")]
+    [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> walkSFX = new List<AudioClip>();
+    [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> gunSFX = new List<AudioClip>();
 
     /// <summary>
     /// Deal damage to the player equal to <paramref name="amount"/>
@@ -46,8 +41,6 @@ public class Player : MonoBehaviour, IDamageable {
         healthBar.UpdateValue(amount, curHp, maxHp);
     }
 
-
-
     private void Awake() {
         if(playerController == null) GetComponentInChildren<PlayerController>();
         if(weapon != null ) weapon.SetPlayer(this);
@@ -55,7 +48,6 @@ public class Player : MonoBehaviour, IDamageable {
 
     void OnEnable() {
         if(playerController!= null) playerController.playerInput.Player.Attack.performed += OnFireWeapon;
-
     }
 
     void OnDisable() {
@@ -66,7 +58,6 @@ public class Player : MonoBehaviour, IDamageable {
     public void UpdateCrosshair(Vector2 newSpread) {
         if (crosshair == null) return;
         crosshair.TargetSpread = newSpread;
-
     }
 
     public void UpdateCrosshair(Vector2 newSpread, CrosshairMode mode) {
@@ -74,19 +65,19 @@ public class Player : MonoBehaviour, IDamageable {
 
         crosshair.TargetSpread = newSpread;
         crosshair.Mode = mode;
-
     }
-
 
     void OnFireWeapon(InputAction.CallbackContext ctx) {
         weapon.FireWeapon();
 
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySFX(gunSFX[0]);
+        }
+
         if (crosshair != null) 
             crosshair.TargetSpread = weapon.Stats.Spread;            
     }
-
-
-
 
 #if UNITY_EDITOR // these are editor only utiltiy functions, so exclude from builds.
 
@@ -113,6 +104,4 @@ public class Player : MonoBehaviour, IDamageable {
         healthBar.UpdateValue(delta, curHp, maxHp);
     }
 #endif
-
-
 }

@@ -5,29 +5,24 @@ using System;
 using UnityEngine.AI;
 using Unity.VisualScripting;
 using System.Threading;
+using Random = UnityEngine.Random;
 
 
 // capsule collider is used to prevent enemies from pathing through eachother. 
 [RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody), typeof(NavMeshAgent))]
 public class Enemy : MonoBehaviour, IDamageable
 {
-
-
-    
-
     [FoldoutGroup("Enemy Stats"), SerializeField] protected int curHealth;
     public int CurrentHealth => curHealth;
 
     [FoldoutGroup("Enemy Stats"), SerializeField] protected int maxHealth;
     public int MaxHealth => maxHealth;
 
-
-
-
-
     [FoldoutGroup("References"), SerializeField] protected List<HitboxData> hitboxes;
     [FoldoutGroup("References"), SerializeField] protected ResourceBar healthbar;
     [FoldoutGroup("References"), SerializeField] NavMeshAgent navAgent;
+
+    [FoldoutGroup("Enemy SFX"), SerializeField] List<AudioClip> deathSFX = new List<AudioClip>();
 
     HordeShooterTool hSTool;
 
@@ -53,22 +48,17 @@ public class Enemy : MonoBehaviour, IDamageable
 
         float distSQ = (newDestination - lastSetDestination).sqrMagnitude;
 
-
         if (distSQ < MinRecalculationDistance) return;
-
 
         navAgent.SetDestination(newDestination);
         lastSetDestination = newDestination;
-        
     }
-
 
 #if UNITY_EDITOR
     [PropertyOrder(-2), Button("Heal To Full")]
     void HealToFull() => Heal(maxHealth - curHealth);
 
 #endif
-
 
     public virtual void TakeDamage(int amount) {
         curHealth -= amount;
@@ -83,23 +73,23 @@ public class Enemy : MonoBehaviour, IDamageable
             healthbar?.UpdateValue(amount, curHealth, maxHealth);
     }
 
-
     public virtual void OnEnemyKill() {
         hSTool.EnemyKilled();
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySFX(deathSFX[Random.Range(0,deathSFX.Count)]);
+        }
+
         Destroy(gameObject);
         EnemyManager.instance.RemoveEnemy(this);
 
         // give the player money or wtv here as well.
     }
 
-
     void Awake() {
         if (hitboxes.Count <= 0) return;
 
         foreach (var hitbox in hitboxes) hitbox.owner = this;
     }
-
-   
-
-  
 }

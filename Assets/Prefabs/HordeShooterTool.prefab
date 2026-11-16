@@ -45,14 +45,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HordeShooterTool
   enemyList:
-  - enemyPrefab: {fileID: 132282673306951492, guid: 8e1bcbaf8f0970e4a9c492d7c716224e, type: 3}
-    baseHealth: 100
-    baseDamage: 1
-    baseSpeed: 5
-    baseDifficulty: 1
   - enemyPrefab: {fileID: 6150427568147654240, guid: a11bb69bd2536c642a5680f69367d378, type: 3}
-    baseHealth: 100
-    baseDamage: 1
+    baseHealth: 10
+    baseDamage: 3
+    baseSpeed: 4
+    baseDifficulty: 1
+  - enemyPrefab: {fileID: 671562574013915076, guid: fb295ed001dcc224399f45c71a12c1fb, type: 3}
+    baseHealth: 20
+    baseDamage: 5
+    baseSpeed: 2
+    baseDifficulty: 1
+  - enemyPrefab: {fileID: 4175654026192118291, guid: 86767578d7dde254686f0df12d199262, type: 3}
+    baseHealth: 5
+    baseDamage: 2
+    baseSpeed: 6
+    baseDifficulty: 1
+  - enemyPrefab: {fileID: 8487935765622006308, guid: 48e0d9d061541e54daa3c873fbf6913f, type: 3}
+    baseHealth: 7
+    baseDamage: 3
     baseSpeed: 5
     baseDifficulty: 1
   frequency: 2
@@ -65,8 +75,29 @@ MonoBehaviour:
     - waveEnemyList:
       - enemy:
           enemyPrefab: {fileID: 6150427568147654240, guid: a11bb69bd2536c642a5680f69367d378, type: 3}
-          baseHealth: 100
-          baseDamage: 0
+          baseHealth: 10
+          baseDamage: 3
+          baseSpeed: 4
+          baseDifficulty: 1
+        quantity: 10
+      - enemy:
+          enemyPrefab: {fileID: 671562574013915076, guid: fb295ed001dcc224399f45c71a12c1fb, type: 3}
+          baseHealth: 20
+          baseDamage: 5
+          baseSpeed: 2
+          baseDifficulty: 1
+        quantity: 1
+      - enemy:
+          enemyPrefab: {fileID: 4175654026192118291, guid: 86767578d7dde254686f0df12d199262, type: 3}
+          baseHealth: 5
+          baseDamage: 2
+          baseSpeed: 6
+          baseDifficulty: 1
+        quantity: 5
+      - enemy:
+          enemyPrefab: {fileID: 8487935765622006308, guid: 48e0d9d061541e54daa3c873fbf6913f, type: 3}
+          baseHealth: 7
+          baseDamage: 3
           baseSpeed: 5
           baseDifficulty: 1
-        quantity: 100
+        quantity: 2

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
@@ -8,10 +9,10 @@ using UnityEngine.AI;
 public class EnemyData
 {
     public GameObject enemyPrefab;
-    public float baseHealth;
-    public float baseDamage;
-    public float baseSpeed;
-    public float baseDifficulty;
+    public int baseHealth;
+    public int baseDamage;
+    public int baseSpeed;
+    public int baseDifficulty;
 }
 
 [Serializable]
@@ -29,10 +30,12 @@ public class HordeShooterTool : MonoBehaviour
 {
     public List<EnemyData> enemyList = new List<EnemyData>();
     public float frequency;
+    public bool infiniteRound = false;
+    bool victory = false;
     float timer = 0;
     int index = 0;
 
-    GameObject enemyToSpawn;
+    EnemyData enemyToSpawn;
     BoxCollider spawnVolume;
     float maxSampleDistance = 10.0f;
 
@@ -90,19 +93,28 @@ public class HordeShooterTool : MonoBehaviour
             index++;
         }
 
+        if (canSpawnRooms.Count == 1)
+        {
+            canSpawnRooms[0].isDefault = true;
+        }
+
         StartRound();
-        enemyToSpawn = enemyList[0].enemyPrefab; // will be replaced with an algorithm that chooses what type of enemy to spawn
     }
 
     void Update()
     {
         if (enemyDead >= enemyTotal)
         {
-            if (waveNum == roundList[roundNum].waveList.Count)
+            if (waveNum == roundList[roundNum].waveList.Count - 1)
             {
-                if (roundNum == roundList.Count)
+                if (roundNum == roundList.Count - 1)
                 {
-                    // Add "You win!" stuff here
+                    if (infiniteRound == false & victory == false)
+                    {
+                        // Add "You win!" stuff here
+                        Debug.Log("YOU WIN!!");
+                        victory = true;
+                    }
                 }
                 else
                 {
@@ -112,10 +124,11 @@ public class HordeShooterTool : MonoBehaviour
             }
             else
             {
+                waveNum++;
                 StartWave();
             }
         }
-        else
+        else if (toSpawnInt < enemiesToSpawn.Count)
         {
             if (timer >= frequency)
             {
@@ -145,30 +158,29 @@ public class HordeShooterTool : MonoBehaviour
         enemyTotal = 0;
         toSpawnInt = 0;
 
-        Debug.Log(roundList.Count);
-        Debug.Log(roundList[roundNum].waveList.Count);
-        Debug.Log(roundList[roundNum].waveList[waveNum].waveEnemyList.Count);
+        Debug.Log("There are " + roundList.Count + " rounds.");
+        Debug.Log("There are " + roundList[roundNum].waveList.Count + " waves in this round.");
+        Debug.Log("There are " + roundList[roundNum].waveList[waveNum].waveEnemyList.Count + " enemies in this wave.");
 
         foreach (WaveEnemyData wEData in roundList[roundNum].waveList[waveNum].waveEnemyList)
-        {
-            enemyTotal += wEData.quantity;
-            
+        {            
             for (int i = 0; i < wEData.quantity; i++)
             {
                 enemiesToSpawn.Add(wEData.enemy);
             }
         }
         Debug.Log(enemiesToSpawn.Count);
-        waveNum++;
+        ShuffleList(enemiesToSpawn);
+        enemyTotal = enemiesToSpawn.Count;
     }
 
-    void GetEnemyToSpawn()
+    void GetEnemyToSpawn() // will be replaced with an algorithm that chooses what type of enemy to spawn
     {
         toSpawnInt++;
 
         if (toSpawnInt < enemiesToSpawn.Count)
         {
-            enemyToSpawn = enemiesToSpawn[toSpawnInt - 1].enemyPrefab;
+            enemyToSpawn = enemiesToSpawn[toSpawnInt - 1];
         }
     }
 
@@ -177,7 +189,7 @@ public class HordeShooterTool : MonoBehaviour
         enemyDead++;
     }
 
-    void SpawnEnemy(GameObject enemyEntity)
+    void SpawnEnemy(EnemyData enemyEntity)
     {
         if (enemyEntity == null) return;
 
@@ -198,7 +210,17 @@ public class HordeShooterTool : MonoBehaviour
 
         if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, maxSampleDistance, NavMesh.AllAreas))
         {
-            Instantiate(enemyEntity, hit.position, Quaternion.identity);
+            GameObject enemyInstance = Instantiate(enemyEntity.enemyPrefab, hit.position, Quaternion.identity);
+            //EnemySpawnStats(enemyEntity);
+
+            int modifier = CalcDifficultyMod(enemyEntity.baseDifficulty);
+
+            if (enemyInstance.TryGetComponent(out Enemy eComponent))
+            {
+                eComponent.SetMaxHealth(enemyEntity.baseHealth * modifier);
+                eComponent.SetSpeed(enemyEntity.baseSpeed * modifier);
+                eComponent.SetDamage(enemyEntity.baseDamage * modifier);
+            }
         }
         else
         {
@@ -215,22 +237,41 @@ public class HordeShooterTool : MonoBehaviour
         );
     }
 
+    void EnemySpawnStats(EnemyData theEnemy)
+    {
+        int modifier = CalcDifficultyMod(theEnemy.baseDifficulty);
+
+        if (theEnemy.enemyPrefab.TryGetComponent(out Enemy eComponent))
+        {
+            eComponent.SetMaxHealth(theEnemy.baseHealth * modifier);
+            eComponent.SetSpeed(theEnemy.baseSpeed * modifier);
+            eComponent.SetDamage(theEnemy.baseDamage * modifier);
+        }
+    }
+
+    int CalcDifficultyMod(int num) //Will have an algorithm of sorts to calculate the modifier. Might also be different for each stat
+    {
+        return num;
+    }
+
     void EditSpawnRooms(RoomData rData)
     {
-        for (int i = 0; i < canSpawnRooms.Count; i++)
+        if (rData.canSpawn)
         {
-            if (rData == canSpawnRooms[i])
+            canSpawnRooms.Add(rData);
+        }
+        else
+        {
+            for (int i = 0; i < canSpawnRooms.Count; i++)
             {
-                canSpawnRooms.RemoveAt(i);
+                if (rData == canSpawnRooms[i])
+                {
+                    canSpawnRooms.RemoveAt(i);
 
-                if (canSpawnRooms.Count == 1) defaultRoom.IsRoomDefault(false);
-
-                return;
+                    return;
+                }
             }
         }
-
-        canSpawnRooms.Add(rData);
-        defaultRoom.IsRoomDefault(true);
     }
 
     void UpdateRoomList()
@@ -262,25 +303,57 @@ public class HordeShooterTool : MonoBehaviour
         prevRoomList = new List<RoomData>(roomList);
     }
 
-    public void ToggleRoomByName(string roomName)
+    public void ToggleRoomByName(string roomName, bool isOn)
     {
         for (int i = 0; i < roomList.Count; i++)
         {
             if (roomList[i].roomVolume.name == roomName)
             {
-                roomList[i].canSpawn = !roomList[i].canSpawn;
-
-                EditSpawnRooms(roomList[i]);
+                ToggleRoom(i, isOn);
 
                 return;
             }
         }
     }
 
-    public void ToggleRoomByIndex(int roomIndex)
+    public void ToggleRoomByIndex(int roomIndex, bool isOn)
     {
-        roomList[roomIndex].canSpawn = !roomList[roomIndex].canSpawn;
+        ToggleRoom(roomIndex, isOn);
+    }
 
-        EditSpawnRooms(roomList[roomIndex]);
+    void ToggleRoom(int num, bool isOn)
+    {
+        if (roomList[num].canSpawn != isOn)
+        {
+            if (isOn == false & canSpawnRooms.Count > 1)
+            {
+                roomList[num].canSpawn = isOn;
+
+                EditSpawnRooms(roomList[num]);
+
+                if (canSpawnRooms.Count == 1)
+                {
+                    roomList[0].isDefault = true;
+                }
+            }
+            else if (isOn == true)
+            {
+                roomList[num].canSpawn = isOn;
+
+                EditSpawnRooms(roomList[num]);
+
+                roomList[0].isDefault = false;
+            }
+        }
+    }
+
+    void ShuffleList<T>(List<T> list)
+    {
+        for (int i = list.Count - 1; i > 0; i--)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, i + 1);
+
+            (list[i], list[randomIndex]) = (list[randomIndex], list[i]);
+        }
     }
 }

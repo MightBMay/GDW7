@@ -38507,7 +38507,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: roomList.Array.data[0].isDefault
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: roomList.Array.data[0].roomVolume
@@ -38519,7 +38519,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: prevRoomList.Array.data[0].isDefault
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2061023680231843541, guid: 4177e34114e780f41897a4d9284bc1d4, type: 3}
       propertyPath: prevRoomList.Array.data[0].roomVolume

@@ -18,6 +18,9 @@ public class Enemy : MonoBehaviour, IDamageable
     [FoldoutGroup("Enemy Stats"), SerializeField] protected int maxHealth;
     public int MaxHealth => maxHealth;
 
+    [FoldoutGroup("Enemy Stats"), SerializeField] protected int damage;
+    public int Damage => damage;
+
     [FoldoutGroup("References"), SerializeField] protected List<HitboxData> hitboxes;
     [FoldoutGroup("References"), SerializeField] protected ResourceBar healthbar;
     [FoldoutGroup("References"), SerializeField] NavMeshAgent navAgent;
@@ -85,6 +88,28 @@ public class Enemy : MonoBehaviour, IDamageable
         EnemyManager.instance.RemoveEnemy(this);
 
         // give the player money or wtv here as well.
+    }
+
+    public void SetMaxHealth(int hNum)
+    {
+        maxHealth = hNum;
+        curHealth = maxHealth;
+
+        if (healthbar != null)
+            healthbar.UpdateValue(-0, curHealth, maxHealth);
+    }
+
+    public void SetDamage(int dNum)
+    {
+        damage = dNum;
+    }
+
+    public void SetSpeed(int sNum)
+    {
+        if (gameObject.TryGetComponent(out NavMeshAgent nMAgent))
+        {
+            nMAgent.speed = sNum;
+        }
     }
 
     void Awake() {

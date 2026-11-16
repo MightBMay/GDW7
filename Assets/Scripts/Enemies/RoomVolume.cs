@@ -25,21 +25,21 @@ public class RoomVolume : MonoBehaviour
         isDefault = a;
     }
 
-    public void ToggleThisRoomString()
+    public void ToggleThisRoomString(bool isOn)
     {
-        hSTool.ToggleRoomByName(roomName);
+        hSTool.ToggleRoomByName(roomName, isOn);
     }
 
-    public void ToggleThisRoomIndex()
+    public void ToggleThisRoomIndex(bool isOn)
     {
-        hSTool.ToggleRoomByIndex(roomIndex);
+        hSTool.ToggleRoomByIndex(roomIndex, isOn);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") & !isDefault)
+        if (other.CompareTag("Player"))
         {
-            hSTool.ToggleRoomByIndex(roomIndex);
+            hSTool.ToggleRoomByIndex(roomIndex, false);
         }
     }
 
@@ -47,7 +47,7 @@ public class RoomVolume : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            hSTool.ToggleRoomByIndex(roomIndex);
+            hSTool.ToggleRoomByIndex(roomIndex, true);
         }
     }
 }

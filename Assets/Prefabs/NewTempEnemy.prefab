@@ -513,7 +513,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 5
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -537,8 +537,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4af856ed5aa290446976eb5a8aef2a97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  curHealth: 10
-  maxHealth: 10
+  curHealth: 100
+  maxHealth: 100
+  damage: 3
   hitboxes:
   - {fileID: 5907749599655960856}
   healthbar: {fileID: 5989517184416331023}
@@ -792,7 +793,7 @@ RectTransform:
   m_GameObject: {fileID: 8168361838566915583}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 2, z: 1}
+  m_LocalScale: {x: 1.12, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8502078387155231519}
@@ -882,7 +883,7 @@ GameObject:
   - component: {fileID: 8502078387155231519}
   - component: {fileID: 3878119717258472336}
   m_Layer: 8
-  m_Name: TempEnemy (1)
+  m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -971,7 +971,7 @@ MonoBehaviour:
   airControlMultiplier: 1
   jumpHeight: 1.2
   gravity: -25
-  groundStickForce: 3
+  groundStickForce: 0
   mouseSensitivity: 0.3
   maxLookAngle: 85
   groundMask:
@@ -48300,6 +48300,10 @@ PrefabInstance:
     - target: {fileID: 2361428887439875090, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
       propertyPath: m_Name
       value: Testing Dummy Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2361428887439875090, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4183280373629352148, guid: 33e54ddcb6836cf419bba74130dab7f0, type: 3}
       propertyPath: m_Speed

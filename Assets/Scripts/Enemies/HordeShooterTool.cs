@@ -197,20 +197,7 @@ public class HordeShooterTool : MonoBehaviour
 
         if (canSpawnRooms[k].spawnPoints.Count > 0)
         {
-            spawnVolume = canSpawnRooms[k].spawnPoints[UnityEngine.Random.Range(0, canSpawnRooms[k].spawnPoints.Count)].GetComponent<BoxCollider>();
-        }
-        else
-        {
-            spawnVolume = canSpawnRooms[k].roomVolume.GetComponent<BoxCollider>();
-        }
-
-        if (spawnVolume == null) return;
-
-        Vector3 randomPoint = GetRandomPointInBounds(spawnVolume.bounds);
-
-        if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, maxSampleDistance, NavMesh.AllAreas))
-        {
-            GameObject enemyInstance = Instantiate(enemyEntity.enemyPrefab, hit.position, Quaternion.identity);
+            GameObject enemyInstance = Instantiate(enemyEntity.enemyPrefab, canSpawnRooms[k].spawnPoints[UnityEngine.Random.Range(0, canSpawnRooms[k].spawnPoints.Count)].transform.position, Quaternion.identity);
             //EnemySpawnStats(enemyEntity);
 
             int modifier = CalcDifficultyMod(enemyEntity.baseDifficulty);
@@ -224,7 +211,30 @@ public class HordeShooterTool : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Could not find a valid NavMesh point inside the volume.");
+            spawnVolume = canSpawnRooms[k].roomVolume.GetComponent<BoxCollider>();
+
+            if (spawnVolume == null) return;
+
+            Vector3 randomPoint = GetRandomPointInBounds(spawnVolume.bounds);
+
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, maxSampleDistance, NavMesh.AllAreas))
+            {
+                GameObject enemyInstance = Instantiate(enemyEntity.enemyPrefab, hit.position, Quaternion.identity);
+                //EnemySpawnStats(enemyEntity);
+
+                int modifier = CalcDifficultyMod(enemyEntity.baseDifficulty);
+
+                if (enemyInstance.TryGetComponent(out Enemy eComponent))
+                {
+                    eComponent.SetMaxHealth(enemyEntity.baseHealth * modifier);
+                    eComponent.SetSpeed(enemyEntity.baseSpeed * modifier);
+                    eComponent.SetDamage(enemyEntity.baseDamage * modifier);
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Could not find a valid NavMesh point inside the volume.");
+            }
         }
     }
 

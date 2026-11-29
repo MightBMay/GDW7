@@ -894,6 +894,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -979,6 +983,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
       propertyPath: m_Name
       value: PROP DRINK
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1976,6 +1984,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 3 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5811,6 +5823,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6096,6 +6112,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6295,6 +6315,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6488,6 +6512,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7606,6 +7634,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8958,6 +8990,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9195,6 +9231,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9265,6 +9305,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7107311928603709137, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -4342098482357539712, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -9273,6 +9317,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: -1750520133247062517, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 387077304475746786, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -9281,10 +9329,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegtable Shelf (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063516172613530150, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6616278619719958127, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: 7808361554260712731, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9794,6 +9854,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9911,6 +9975,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
       propertyPath: m_Name
       value: PROP DRINK (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10533,6 +10601,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10731,6 +10803,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7107311928603709137, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -4342098482357539712, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -10739,6 +10815,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: -1750520133247062517, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 387077304475746786, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -10747,10 +10827,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegtable Shelf (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063516172613530150, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6616278619719958127, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: 7808361554260712731, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11010,6 +11102,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16122,6 +16218,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16203,6 +16303,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 3 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16588,6 +16692,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16929,6 +17037,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
       propertyPath: m_Name
       value: PROP DRINK (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21875,6 +21987,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21956,6 +22072,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26855,6 +26975,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27382,6 +27506,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28123,6 +28251,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7107311928603709137, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -4342098482357539712, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -28131,6 +28263,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: -1750520133247062517, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 387077304475746786, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -28139,10 +28275,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegtable Shelf (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063516172613530150, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6616278619719958127, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: 7808361554260712731, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28439,6 +28587,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28521,6 +28673,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28602,6 +28758,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28961,6 +29121,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -29316,7 +29480,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1033923202
 Transform:
@@ -29937,6 +30101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30119,6 +30287,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7107311928603709137, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -4342098482357539712, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -30127,6 +30299,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: -1750520133247062517, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 387077304475746786, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -30135,10 +30311,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegtable Shelf
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063516172613530150, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6616278619719958127, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: 7808361554260712731, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42160,6 +42348,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42246,6 +42438,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42327,6 +42523,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 2 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47394,6 +47594,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -47613,6 +47817,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -47683,6 +47891,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7107311928603709137, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -4342098482357539712, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -47691,6 +47903,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: -1750520133247062517, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 387077304475746786, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -47699,10 +47915,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegtable Shelf (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063516172613530150, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6616278619719958127, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: 7808361554260712731, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49432,6 +49660,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49529,6 +49761,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 3 (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -49995,6 +50231,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50149,6 +50389,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 3 (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50230,6 +50474,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 3 (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50793,6 +51041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51240,6 +51492,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51337,6 +51593,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips 3 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51929,6 +52189,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -52571,6 +52835,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -53136,6 +53404,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -53271,6 +53543,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
       propertyPath: m_Name
       value: PROP DRINK (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58742,6 +59018,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PROP DRINK (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59569,6 +59849,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips 2 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59762,6 +60046,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60328,6 +60616,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -64777,6 +65069,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65003,6 +65299,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65201,6 +65501,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
       propertyPath: m_Name
       value: PROP DRINK (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 745dbfc9efbcc5247a089f42d330c0f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65523,6 +65827,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65978,6 +66286,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chips (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66059,6 +66371,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
       propertyPath: m_Name
       value: Chips (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66169,6 +66485,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7107311928603709137, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -4342098482357539712, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -66177,6 +66497,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: -1750520133247062517, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 387077304475746786, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -66185,10 +66509,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegtable Shelf (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063516172613530150, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6616278619719958127, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4ada0b59130577646b4272ad40cc612f, type: 2}
+    - target: {fileID: 7808361554260712731, guid: 5c7974e34b3d9e24aa51bb800b163152, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

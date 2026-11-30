@@ -788,6 +788,7 @@ GameObject:
   - component: {fileID: 1901233868917321343}
   - component: {fileID: 3375722372949386820}
   - component: {fileID: 7872586371411370393}
+  - component: {fileID: 7963943365272035857}
   m_Layer: 8
   m_Name: TempEnemyRHRange
   m_TagString: Untagged
@@ -933,6 +934,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMoveToTarget
   goal: {fileID: 0}
+--- !u!95 &7963943365272035857
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8487935765622006308}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fc8de878e80375e4f8a12f5adff18f7c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8859546308482640369
 GameObject:
   m_ObjectHideFlags: 0

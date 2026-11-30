@@ -429,6 +429,7 @@ GameObject:
   - component: {fileID: 5239978868303186073}
   - component: {fileID: 5907749599655960856}
   - component: {fileID: 854475903586796881}
+  - component: {fileID: 6745264948571221232}
   m_Layer: 8
   m_Name: NewTempEnemy
   m_TagString: Untagged
@@ -574,6 +575,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMoveToTarget
   goal: {fileID: 0}
+--- !u!95 &6745264948571221232
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150427568147654240}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8c35cf8a397a6084b9c9c033eae01cd8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6554652210196017308
 GameObject:
   m_ObjectHideFlags: 0

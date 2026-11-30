@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4075976522116787195}
   - component: {fileID: 292527860070461800}
   - component: {fileID: 5544397910668396368}
+  - component: {fileID: -2424750577245727315}
   m_Layer: 8
   m_Name: TempEnemyBruiser
   m_TagString: Untagged
@@ -160,6 +161,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMoveToTarget
   goal: {fileID: 0}
+--- !u!95 &-2424750577245727315
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671562574013915076}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e700b7aa324da494ebda4c7e45f15eb9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5163823263383139099
 GameObject:
   m_ObjectHideFlags: 0

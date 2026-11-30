@@ -1,10 +1,12 @@
-using UnityEngine;
 using Sirenix.OdinInspector;
-using System.Collections.Generic;
 using System;
-using UnityEngine.AI;
-using Unity.VisualScripting;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 
@@ -28,10 +30,12 @@ public class Enemy : MonoBehaviour, IDamageable
     [FoldoutGroup("Enemy SFX"), SerializeField] List<AudioClip> deathSFX = new List<AudioClip>();
 
     HordeShooterTool hSTool;
+    Animator animator;
 
     private void Start()
     {
         hSTool = FindAnyObjectByType<HordeShooterTool>();
+        TryGetComponent(out animator);
     }
 
     // if the player moved less then N units since the last SetMoveDestination() call, ignore it.
@@ -63,10 +67,21 @@ public class Enemy : MonoBehaviour, IDamageable
 
 #endif
 
+    public void Attack()
+    {
+        // Do stuff for attacking in here
+        animator.SetTrigger("Attack");
+    }
+
     public virtual void TakeDamage(int amount) {
         curHealth -= amount;
         if(healthbar != null)
             healthbar.UpdateValue(-amount, curHealth, maxHealth);
+
+        animator.SetTrigger("Take Damage");
+
+        if (curHealth < maxHealth / 2)
+            animator.SetBool("IsHurt", true);
 
         if (curHealth <= 0) OnEnemyKill();
     }
@@ -74,6 +89,9 @@ public class Enemy : MonoBehaviour, IDamageable
         curHealth += amount;
         if (healthbar != null)
             healthbar?.UpdateValue(amount, curHealth, maxHealth);
+
+        if (curHealth >= maxHealth / 2)
+            animator.SetBool("IsHurt", false);
     }
 
     public virtual void OnEnemyKill() {
@@ -84,10 +102,23 @@ public class Enemy : MonoBehaviour, IDamageable
             AudioManager.instance.PlaySFX(deathSFX[Random.Range(0,deathSFX.Count)]);
         }
 
+        StartCoroutine(PlayAndWait());
+
         Destroy(gameObject);
         EnemyManager.instance.RemoveEnemy(this);
 
         // give the player money or wtv here as well.
+    }
+
+    IEnumerator PlayAndWait()
+    {
+        animator.SetTrigger("Dead");
+
+        yield return null;
+
+        yield return new WaitUntil(() => !animator.IsInTransition(0) &&
+            animator.GetCurrentAnimatorStateInfo(0).IsName("Death") &&
+            animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1.0f);
     }
 
     public void SetMaxHealth(int hNum)

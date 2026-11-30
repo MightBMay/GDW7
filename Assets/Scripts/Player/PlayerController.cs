@@ -192,30 +192,7 @@ public class PlayerController : MonoBehaviour {
         rb.position += Vector3.up * (stepClimbSpeed * Time.fixedDeltaTime);
     }
 
-    private void HandleMovement() {
-        Vector3 targetDir = transform.TransformDirection(new Vector3(moveInput.x, 0f, moveInput.y));
-        targetDir = Vector3.ClampMagnitude(targetDir, 1f);
 
-        float targetSpeed = sprintHeld ? sprintSpeed : walkSpeed;
-        Vector3 targetVelocity = targetDir * targetSpeed;
-
-        // on walkable ground, project the desired velocity onto the slope so
-        // movement follows the surface instead of moving INTO it
-        if (isGrounded && onWalkableSlope)
-            targetVelocity = Vector3.ProjectOnPlane(targetVelocity, groundNormal);
-
-        float accel = isGrounded ? groundAcceleration : groundAcceleration * airControlMultiplier;
-
-        Vector3 currentVelocity = rb.linearVelocity;
-        Vector3 newVelocity = Vector3.MoveTowards(currentVelocity, targetVelocity, accel * Time.fixedDeltaTime);
-        rb.linearVelocity = newVelocity;
-
-        // standing on a slope steeper than the limit: slide back down it.
-        if (isGrounded && !onWalkableSlope) {
-            Vector3 slideDir = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized;
-            rb.linearVelocity += slideDir * (slideAcceleration * Time.fixedDeltaTime);
-        }
-    }
 
     private void HandleJump() {
         // jumping off a toosteep slope is disallowed.
@@ -226,13 +203,42 @@ public class PlayerController : MonoBehaviour {
         jumpQueued = false;
     }
 
+    private void HandleMovement() {
+        Vector3 targetDir = transform.TransformDirection(new Vector3(moveInput.x, 0f, moveInput.y));
+        targetDir = Vector3.ClampMagnitude(targetDir, 1f);
+
+        float targetSpeed = sprintHeld ? sprintSpeed : walkSpeed;
+        Vector3 targetVelocity = targetDir * targetSpeed;
+        Vector3 currentVelocity = rb.linearVelocity;
+
+        if (isGrounded && onWalkableSlope) {
+            // follow the surface, but keep full speed along it
+            float speed = targetVelocity.magnitude;
+            targetVelocity = Vector3.ProjectOnPlane(targetVelocity, groundNormal).normalized * speed;
+        } else if (!isGrounded) {
+            // don't let air control touch vertical velocity (jumps/gravity)
+            targetVelocity.y = currentVelocity.y;
+        }
+
+        float accel = isGrounded ? groundAcceleration : groundAcceleration * airControlMultiplier;
+        rb.linearVelocity = Vector3.MoveTowards(currentVelocity, targetVelocity, accel * Time.fixedDeltaTime);
+
+        if (isGrounded && !onWalkableSlope) {
+            Vector3 slideDir = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized;
+            rb.linearVelocity += slideDir * (slideAcceleration * Time.fixedDeltaTime);
+        }
+    }
+
     private void ApplyGravity() {
         if (!isGrounded) {
             rb.linearVelocity += Vector3.up * (gravity * Time.fixedDeltaTime);
-        } else if (rb.linearVelocity.y < 0f) {
-            if (moveInput.sqrMagnitude < 0.1f) return; // if not inputting movement, dont stick to ground.
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, -groundStickForce, rb.linearVelocity.z);
+            return;
         }
+
+        // stick force only on (near) flat ground; slopes are handled by the projection above
+        bool flatGround = groundNormal.y > 0.999f;
+        if (flatGround && rb.linearVelocity.y < 0f && moveInput.sqrMagnitude >= 0.1f)
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, -groundStickForce, rb.linearVelocity.z);
     }
 
     private Vector3 GetFeetPosition() {

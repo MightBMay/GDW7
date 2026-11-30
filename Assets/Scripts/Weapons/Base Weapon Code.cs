@@ -37,6 +37,9 @@ public class WeaponBaseStats {
     [Tooltip("The base reload speed for this weapon.")]
     [SerializeField] protected float baseReloadSpeed;
 
+
+    [SerializeField] protected int PointMultilpier = 1;
+
 }
 
 
@@ -197,6 +200,9 @@ public class WeaponStats : WeaponBaseStats {
     [Tooltip("Multiplier for reload speed of this weapon.")]
     [SerializeField] float reloadSpeedMultiplier = 1;
 
+
+
+    public int PointMultiplier => PointMultilpier;
 
 
 

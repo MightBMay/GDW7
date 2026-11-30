@@ -19,6 +19,8 @@ public class Player : MonoBehaviour, IDamageable {
 
     public int CurrentHealth => curHp;
 
+    public Vector3 Position => playerController.transform.position;
+
     [FoldoutGroup("Player SFX")]
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> walkSFX = new List<AudioClip>();
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> gunSFX = new List<AudioClip>();

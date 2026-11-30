@@ -23,9 +23,12 @@ public class LockedWall : MonoBehaviour
 
     public void UnlockWall()
     {
-        if (GetPlayerPoints())
+        if (CanAfford())
         {
             // Add function to subtract points from player total
+
+            PointsMangager.instance.RemovePoints(unlockCost);
+
 
             hSTool.ToggleRoomByName(roomOne, true);
             hSTool.ToggleRoomByName(roomTwo, true);
@@ -34,8 +37,8 @@ public class LockedWall : MonoBehaviour
         }
     }
 
-    bool GetPlayerPoints() // Will be used to see if player can afford it
+    bool CanAfford() // Will be used to see if player can afford it
     {
-        return true;
+        return PointsMangager.instance.CurrentPoints > unlockCost;
     }
 }

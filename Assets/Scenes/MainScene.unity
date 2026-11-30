@@ -1329,7 +1329,7 @@ MonoBehaviour:
   maxShakeAmplitude: 15
   shakeDuration: 0.25
   varyShakeByResourceDelta: 1
-  fullShakeAtPercentLost: 0.25
+  fullShakeAtPercentLost: 0.04
   minAmplitudePercent: 0.5
   useResourceChangeTexts: 1
   resourceChangeTextPrefab: {fileID: 4290205170264783928, guid: f34dc9e3902c67d48aa71d76403e43b5, type: 3}
@@ -1450,7 +1450,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   groundCheckDistance: 0.15
-  maxSlopeAngle: 25.4
+  maxSlopeAngle: 50.2
   slideAcceleration: 15
   maxStepHeight: 0.3
   stepCheckDistance: 0.5
@@ -7280,6 +7280,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2c0cfb16880f5d34e8a742e6f3ef4141, type: 3}
   m_PrefabInstance: {fileID: 287843506}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &291678048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 291678050}
+  - component: {fileID: 291678049}
+  m_Layer: 0
+  m_Name: PointsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &291678049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291678048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1684bcacec015d64fbdd7f380ccedef3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointsMangager
+  currentPoints: 0
+  PointsText: {fileID: 431856228}
+--- !u!4 &291678050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291678048}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &296884799
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8273,6 +8319,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.89
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: HospitalHallway
@@ -8281,6 +8339,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: SupplyRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.x
       value: -12.51
@@ -9659,6 +9721,143 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 1, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1 &431856227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 431856230}
+  - component: {fileID: 431856229}
+  - component: {fileID: 431856228}
+  m_Layer: 0
+  m_Name: Points
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &431856228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431856227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 10000
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 48
+  m_fontSizeBase: 48
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: -300.10757, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &431856229
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431856227}
+  m_CullTransparentMesh: 1
+--- !u!224 &431856230
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431856227}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1383123355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -834.7, y: -437.8}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &437193195
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11593,6 +11792,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -5.59
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: Office
@@ -11601,6 +11812,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: SupplyRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.x
       value: -2.2
@@ -27580,6 +27795,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -10.16
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: Foyer
@@ -27588,6 +27815,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: CellRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.x
       value: 0
@@ -28580,6 +28811,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 3.31
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: Stage
@@ -28588,6 +28831,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: HospitalHallway
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.x
       value: -11.83
@@ -29439,6 +29686,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.97
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: Foyer
@@ -29447,6 +29706,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: EmptyRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.y
       value: -4
@@ -41721,6 +41984,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.05
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: CellRoom
@@ -41729,6 +42004,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: Stage
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.x
       value: -12.57
@@ -50287,6 +50566,7 @@ RectTransform:
   - {fileID: 84809702}
   - {fileID: 1552745927}
   - {fileID: 849056559}
+  - {fileID: 431856230}
   m_Father: {fileID: 1961205187}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -56104,7 +56384,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -57243,6 +57523,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -20.53
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: Stage
@@ -57251,6 +57543,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: BookRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.x
       value: -11.89
@@ -62536,6 +62832,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -9.37
       objectReference: {fileID: 0}
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: EmptyRoom
@@ -62544,6 +62852,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: Office
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.y
       value: -4
@@ -64148,6 +64460,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2078521057}
     m_Modifications:
+    - target: {fileID: 783018307567948046, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1627151167425501136, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569683545346502818, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: m_Radius
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3181647703250475910, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: roomOne
       value: Foyer
@@ -64156,6 +64480,10 @@ PrefabInstance:
       propertyPath: roomTwo
       value: BookRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4568899342275722699, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5969186463771612239, guid: 6dfd22d83134e4d44b4e014637c3b234, type: 3}
       propertyPath: m_Center.y
       value: -3.87
@@ -64315,3 +64643,4 @@ SceneRoots:
   - {fileID: 591996864}
   - {fileID: 2078521057}
   - {fileID: 276834399}
+  - {fileID: 291678050}

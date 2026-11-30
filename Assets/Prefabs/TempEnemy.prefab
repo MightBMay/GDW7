@@ -152,10 +152,15 @@ MonoBehaviour:
   curHealth: 100
   maxHealth: 100
   damage: 0
+  AttackSpeed: 1
+  cooldownJitter: 0.1
+  attackRange: 2
+  deathDespawnDelay: 2
   hitboxes: []
   healthbar: {fileID: 0}
   navAgent: {fileID: 0}
   deathSFX: []
+  minRecalculationDistance: 0.5
 --- !u!95 &5468384704351953428
 Animator:
   serializedVersion: 7

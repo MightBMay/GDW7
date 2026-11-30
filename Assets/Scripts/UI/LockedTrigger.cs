@@ -1,14 +1,29 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class LockedTrigger : MonoBehaviour
-{
+public class LockedTrigger : MonoBehaviour {
     [SerializeField] LockedWall parent;
 
-    private void OnTriggerEnter(Collider other) //NOTE: THIS IS TEMPORARY
-    {
+
+    [SerializeField]bool playerInside;
+
+
+    private void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player"))
-        {
-            parent.UnlockWall();
-        }
+            playerInside = true;
     }
+
+    private void OnTriggerExit(Collider other) {
+        if (other.CompareTag("Player"))
+            playerInside = false;
+    }
+
+
+    private void Update() {
+        if (!playerInside) return;
+
+        if(Input.GetKeyDown(KeyCode.E))
+            parent.UnlockWall();
+    }
+
 }

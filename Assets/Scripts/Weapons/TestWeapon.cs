@@ -12,6 +12,8 @@ public class TestWeapon : BaseWeaponCode {
             int damageAmount = Mathf.RoundToInt(stats.Damage * hitbox.damageMultiplier);
             hitbox.owner.TakeDamage(damageAmount);
 
+            PointsMangager.instance.GivePoints(stats);
+
 
             Debug.Log($"hit enemy in {hitboxCollider.name} for {damageAmount} damage");
         }
@@ -20,6 +22,7 @@ public class TestWeapon : BaseWeaponCode {
         else if(hitboxCollider.TryGetComponent<IDamageable>(out IDamageable enemy)) {
             int damageAmount = stats.Damage;
             enemy.TakeDamage(damageAmount);
+            PointsMangager.instance.GivePoints(stats);
             Debug.Log($"Damagable (no hitboxes) Hit for {damageAmount}");
         }
     }

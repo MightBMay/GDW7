@@ -31,6 +31,7 @@ public class HordeShooterTool : MonoBehaviour
     public List<EnemyData> enemyList = new List<EnemyData>();
     public float frequency;
     public bool infiniteRound = false;
+    bool onInfinite = false;
     bool victory = false;
     float timer = 0;
     int index = 0;
@@ -103,6 +104,10 @@ public class HordeShooterTool : MonoBehaviour
 
     void Update()
     {
+        if (onInfinite == true)
+        {
+            InfiniteRound();
+        }
         if (enemyDead >= enemyTotal)
         {
             if (waveNum == roundList[roundNum].waveList.Count - 1)
@@ -114,6 +119,10 @@ public class HordeShooterTool : MonoBehaviour
                         // Add "You win!" stuff here
                         Debug.Log("YOU WIN!!");
                         victory = true;
+                    }
+                    else if (infiniteRound == true)
+                    {
+                        onInfinite = true;
                     }
                 }
                 else
@@ -146,6 +155,17 @@ public class HordeShooterTool : MonoBehaviour
         UpdateRoomList();
     }
 
+    void InfiniteRound()
+    {
+        if (timer >= frequency)
+        {
+            SpawnEnemy(enemyList[UnityEngine.Random.Range(0, enemyList.Count)]);
+            timer = 0;
+        }
+
+        timer += Time.deltaTime;
+    }
+
     void StartRound()
     {
         waveNum = 0;
@@ -169,7 +189,6 @@ public class HordeShooterTool : MonoBehaviour
                 enemiesToSpawn.Add(wEData.enemy);
             }
         }
-        Debug.Log(enemiesToSpawn.Count);
         ShuffleList(enemiesToSpawn);
         enemyTotal = enemiesToSpawn.Count;
     }
@@ -198,7 +217,6 @@ public class HordeShooterTool : MonoBehaviour
         if (canSpawnRooms[k].spawnPoints.Count > 0)
         {
             GameObject enemyInstance = Instantiate(enemyEntity.enemyPrefab, canSpawnRooms[k].spawnPoints[UnityEngine.Random.Range(0, canSpawnRooms[k].spawnPoints.Count)].transform.position, Quaternion.identity);
-            //EnemySpawnStats(enemyEntity);
 
             int modifier = CalcDifficultyMod(enemyEntity.baseDifficulty);
 
@@ -220,7 +238,6 @@ public class HordeShooterTool : MonoBehaviour
             if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, maxSampleDistance, NavMesh.AllAreas))
             {
                 GameObject enemyInstance = Instantiate(enemyEntity.enemyPrefab, hit.position, Quaternion.identity);
-                //EnemySpawnStats(enemyEntity);
 
                 int modifier = CalcDifficultyMod(enemyEntity.baseDifficulty);
 
@@ -245,18 +262,6 @@ public class HordeShooterTool : MonoBehaviour
             UnityEngine.Random.Range(bounds.min.y, bounds.max.y),
             UnityEngine.Random.Range(bounds.min.z, bounds.max.z)
         );
-    }
-
-    void EnemySpawnStats(EnemyData theEnemy)
-    {
-        int modifier = CalcDifficultyMod(theEnemy.baseDifficulty);
-
-        if (theEnemy.enemyPrefab.TryGetComponent(out Enemy eComponent))
-        {
-            eComponent.SetMaxHealth(theEnemy.baseHealth * modifier);
-            eComponent.SetSpeed(theEnemy.baseSpeed * modifier);
-            eComponent.SetDamage(theEnemy.baseDamage * modifier);
-        }
     }
 
     int CalcDifficultyMod(int num) //Will have an algorithm of sorts to calculate the modifier. Might also be different for each stat

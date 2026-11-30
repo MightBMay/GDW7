@@ -321,12 +321,11 @@ public class ResourceBar : MonoBehaviour {
         string text = (resourceDelta >= 0 ? "+" : "") + Mathf.RoundToInt(resourceDelta);
 
         // magnitude of this change relative to max resource.
-        float deltaPercent = Mathf.Abs(resourceDelta) / maxResource;
+        float deltaPercent = Mathf.Clamp01(Mathf.Abs(resourceDelta) / maxResource);
 
-        // sample the gradient lighter/darker based on how big the change was, not on the bar's absolute position.
         Color color = resourceDelta >= 0 ?
-            resourceBarGradient.Evaluate(Mathf.Clamp01(deltaPercent * 1.25f)) :
-            resourceBarGradient.Evaluate((1 - deltaPercent) * 0.25f);
+            resourceBarGradient.Evaluate(1f - (1f - deltaPercent) * 0.25f) :
+            resourceBarGradient.Evaluate((1f - deltaPercent) * 0.25f);
 
         PlayResourceChangeText(worldPos, text, color);
     }

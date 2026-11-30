@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
+using Unity.Jobs;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,9 @@ public class Player : MonoBehaviour, IDamageable {
     [FoldoutGroup("Stats")]
     [FoldoutGroup("Stats/Health"), SerializeField] int curHp;
     [FoldoutGroup("Stats/Health"), SerializeField] int maxHp;
+    [FoldoutGroup("Stats/Health"), SerializeField] int regenAmount;
+    [FoldoutGroup("Stats/Health"), SerializeField] float healPostHitDelay = 3.5f;
+
 
     [FoldoutGroup("References"), SerializeField] ResourceBar healthBar;
     [FoldoutGroup("References"), SerializeField] AdaptiveCrosshair crosshair;
@@ -25,23 +29,39 @@ public class Player : MonoBehaviour, IDamageable {
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> walkSFX = new List<AudioClip>();
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> gunSFX = new List<AudioClip>();
 
+
+    float timeLastHit = Mathf.NegativeInfinity;
+
     /// <summary>
     /// Deal damage to the player equal to <paramref name="amount"/>
     /// </summary>
     public void TakeDamage(int amount) {
         curHp -= amount;
+        timeLastHit = Time.time;
+        if (curHp <= 0) KillPlayer();
         if (healthBar == null) return;
         healthBar.UpdateValue(-amount, curHp, maxHp);
+
+        
     }
 
     /// <summary>
     /// Heal health to the player equal to <paramref name="amount"/>
     /// </summary>
     public void Heal(int amount) {
-        curHp += amount;
+        if (amount <= 0 || curHp >= maxHp) return;
+
+        int actualHealed = Mathf.Min(amount, maxHp - curHp);
+        curHp += actualHealed;
+
         if (healthBar == null) return;
-        healthBar.UpdateValue(amount, curHp, maxHp);
+        healthBar.UpdateValue(actualHealed, curHp, maxHp);
     }
+
+    void KillPlayer() {
+
+    }
+
 
     private void Awake() {
         if(playerController == null) GetComponentInChildren<PlayerController>();
@@ -60,6 +80,18 @@ public class Player : MonoBehaviour, IDamageable {
     public void UpdateCrosshair(Vector2 newSpread) {
         if (crosshair == null) return;
         crosshair.TargetSpread = newSpread;
+    }
+
+    float regenTimer = 0;
+    private void Update() {
+        if (Time.time - timeLastHit > healPostHitDelay) {
+            regenTimer -= Time.deltaTime;
+            if(regenTimer <= 0) {
+                Heal(regenAmount);
+                regenTimer = 1;
+            }
+        }
+            
     }
 
     public void UpdateCrosshair(Vector2 newSpread, CrosshairMode mode) {

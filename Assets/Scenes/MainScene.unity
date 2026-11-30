@@ -1449,7 +1449,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  groundCheckDistance: 0.15
+  groundCheckDistance: 0.35
   maxSlopeAngle: 50.2
   slideAcceleration: 15
   maxStepHeight: 0.3
@@ -2151,7 +2151,7 @@ GameObject:
   - component: {fileID: 152601949}
   - component: {fileID: 152601948}
   - component: {fileID: 152601947}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11313,7 +11313,7 @@ GameObject:
   m_Component:
   - component: {fileID: 595151621}
   - component: {fileID: 595151622}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Box Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12024,7 +12024,7 @@ GameObject:
   - component: {fileID: 637688643}
   - component: {fileID: 637688642}
   - component: {fileID: 637688641}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18338,7 +18338,7 @@ GameObject:
   - component: {fileID: 796641906}
   - component: {fileID: 796641905}
   - component: {fileID: 796641904}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23131,7 +23131,7 @@ GameObject:
   - component: {fileID: 828415448}
   - component: {fileID: 828415447}
   - component: {fileID: 828415446}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42770,7 +42770,7 @@ GameObject:
   - component: {fileID: 1109823592}
   - component: {fileID: 1109823591}
   - component: {fileID: 1109823590}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52608,7 +52608,7 @@ GameObject:
   - component: {fileID: 1582501944}
   - component: {fileID: 1582501943}
   - component: {fileID: 1582501942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59023,7 +59023,7 @@ GameObject:
   - component: {fileID: 1925512420}
   - component: {fileID: 1925512419}
   - component: {fileID: 1925512418}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62685,6 +62685,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   curHp: 100
   maxHp: 100
+  regenAmount: 5
+  healPostHitDelay: 3.5
   healthBar: {fileID: 84809701}
   crosshair: {fileID: 849056558}
   playerController: {fileID: 99329928}

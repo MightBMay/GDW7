@@ -62666,6 +62666,7 @@ MonoBehaviour:
   crosshair: {fileID: 849056558}
   playerController: {fileID: 99329928}
   weapon: {fileID: 11400000, guid: dfd2fcb2ad8aa6141a1cd341c0c91322, type: 2}
+  playerDeath: {fileID: 8300000, guid: e12e47a315001904e9289e3c90eee22c, type: 3}
   walkSFX:
   - {fileID: 8300000, guid: 8625d0c4740834c408e70074269420ef, type: 3}
   - {fileID: 8300000, guid: 81ad05c907cd5aa428d38e504d0a0c99, type: 3}
@@ -62673,6 +62674,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 92e09f69d341a6945847cb6db3957cd5, type: 3}
   gunSFX:
   - {fileID: 8300000, guid: 78744414fa9dbb64890b110e24ed6d72, type: 3}
+  meleeAttack: {fileID: 8300000, guid: 55606f26a57c9fd468d68c13d6c535a1, type: 3}
+  meleeHit: {fileID: 8300000, guid: 4996a6639fe79b14bac6651db5baec2d, type: 3}
+  rangeAttack: {fileID: 8300000, guid: 18d396efc214f6d4fa8be7e77b5be021, type: 3}
+  rangeHit: {fileID: 0}
+  grenade: {fileID: 8300000, guid: 6f9b2ba94a8f4cb49bb846a765ad9efa, type: 3}
   gameOver: {fileID: 1978540172}
   alphaTime: 1.5
   healthChangeAmount: 50

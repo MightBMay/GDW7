@@ -28,8 +28,13 @@ public class Player : MonoBehaviour, IDamageable {
     public Vector3 Position => playerController.transform.position;
 
     [FoldoutGroup("Player SFX")]
+    [FoldoutGroup("Player SFX"), SerializeField] AudioClip playerDeath;
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> walkSFX = new List<AudioClip>();
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> gunSFX = new List<AudioClip>();
+    [FoldoutGroup("Player SFX"), SerializeField] AudioClip meleeAttack;
+    [FoldoutGroup("Player SFX"), SerializeField] AudioClip meleeHit;
+    [FoldoutGroup("Player SFX"), SerializeField] AudioClip rangeAttack;
+    [FoldoutGroup("Player SFX"), SerializeField] AudioClip grenade;
 
     public Image gameOver;
     public float alphaTime = 1.5f;
@@ -67,6 +72,7 @@ public class Player : MonoBehaviour, IDamageable {
         if (gameOver != null & isDead == false)
         {
             isDead = true;
+            AudioManager.instance.PlaySFX(playerDeath);
             StartCoroutine(FadeTo(1f));
         }
     }
@@ -114,7 +120,6 @@ public class Player : MonoBehaviour, IDamageable {
                 regenTimer = 1;
             }
         }
-            
     }
 
     public void UpdateCrosshair(Vector2 newSpread, CrosshairMode mode) {
@@ -129,7 +134,7 @@ public class Player : MonoBehaviour, IDamageable {
 
         if (AudioManager.instance != null)
         {
-            AudioManager.instance.PlaySFX(gunSFX[0]);
+            AudioManager.instance.PlaySFX(rangeAttack);
         }
 
         if (crosshair != null) 

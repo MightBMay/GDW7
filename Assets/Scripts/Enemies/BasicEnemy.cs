@@ -36,12 +36,12 @@ public class Enemy : MonoBehaviour, IDamageable {
     [FoldoutGroup("Enemy SFX"), SerializeField] List<AudioClip> deathSFX = new List<AudioClip>();
 
     HordeShooterTool hSTool;
-    Animator animator;
+    [SerializeField] Animator animator;
 
     private void Start() {
         if (!player) player = FindFirstObjectByType<Player>();
         hSTool = FindAnyObjectByType<HordeShooterTool>();
-        TryGetComponent(out animator);
+       // TryGetComponent(out animator);
     }
 
     // if the player moved less then N units since the last SetMoveDestination() call, ignore it.

@@ -1,9 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Unity.Jobs;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour, IDamageable {
 
@@ -29,7 +31,9 @@ public class Player : MonoBehaviour, IDamageable {
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> walkSFX = new List<AudioClip>();
     [FoldoutGroup("Player SFX"), SerializeField] List<AudioClip> gunSFX = new List<AudioClip>();
 
-
+    public Image gameOver;
+    public float alphaTime = 1.5f;
+    bool isDead = false;
     float timeLastHit = Mathf.NegativeInfinity;
 
     /// <summary>
@@ -41,8 +45,6 @@ public class Player : MonoBehaviour, IDamageable {
         if (curHp <= 0) KillPlayer();
         if (healthBar == null) return;
         healthBar.UpdateValue(-amount, curHp, maxHp);
-
-        
     }
 
     /// <summary>
@@ -58,10 +60,31 @@ public class Player : MonoBehaviour, IDamageable {
         healthBar.UpdateValue(actualHealed, curHp, maxHp);
     }
 
-    void KillPlayer() {
+    void KillPlayer()
+    {
+        //prevent player from moving around
 
+        if (gameOver != null & isDead == false)
+        {
+            isDead = true;
+            StartCoroutine(FadeTo(1f));
+        }
     }
 
+    IEnumerator FadeTo(float targetAlpha)
+    {
+        Color startColor = gameOver.color;
+        float startAlpha = startColor.a;
+        float elapsed = 0f;
+
+        while (elapsed < alphaTime)
+        {
+            elapsed += Time.deltaTime;
+            float newAlpha = Mathf.Lerp(startAlpha, targetAlpha, elapsed / alphaTime);
+            gameOver.color = new Color(startColor.r, startColor.g, startColor.b, newAlpha);
+            yield return null;
+        }
+    }
 
     private void Awake() {
         if(playerController == null) GetComponentInChildren<PlayerController>();

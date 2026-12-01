@@ -327,7 +327,6 @@ GameObject:
   - component: {fileID: 7739860321961890603}
   - component: {fileID: 2767871175925520467}
   - component: {fileID: 6220616384423109838}
-  - component: {fileID: -1938430015226191697}
   m_Layer: 8
   m_Name: TempEnemyRunner
   m_TagString: Untagged
@@ -439,6 +438,8 @@ MonoBehaviour:
   curHealth: 100
   maxHealth: 100
   damage: 2
+  attackRange: 2
+  attackCooldown: 1.5
   hitboxes:
   - {fileID: 2767871175925520467}
   healthbar: {fileID: 7917464498216173389}
@@ -447,6 +448,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 153334fc803a99245ad350d9fa3c638f, type: 3}
   - {fileID: 8300000, guid: bac2d558fe3994446a011fb7eb38c0d1, type: 3}
   - {fileID: 8300000, guid: 4d9eeee1dc98edb458c63979ceb73dd8, type: 3}
+  animator: {fileID: 6636376544413200859}
 --- !u!114 &2767871175925520467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -473,28 +475,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMoveToTarget
   goal: {fileID: 0}
---- !u!95 &-1938430015226191697
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4175654026192118291}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 02c0bc1a99295634c9b372fd2e665082, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4238910052249001029
 GameObject:
   m_ObjectHideFlags: 0

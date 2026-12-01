@@ -1,8 +1,5 @@
-using Sirenix.OdinInspector;
-using UnityEditor.Build.Reporting;
+
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 /// <summary>
 /// Rigidbody-based first person controller with step climbing and slope walking limits.<br/>

@@ -27,6 +27,7 @@ public class EnemyDatabase : SerializedScriptableObject {
         }
         return true;
     }
-
+#else
+ private bool ValidatePrefabsOnly(Dictionary<string, GameObject> dict) => true;
 #endif
 }

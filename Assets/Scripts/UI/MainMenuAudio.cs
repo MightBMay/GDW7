@@ -3,6 +3,7 @@ using UnityEngine;
 public class MainMenuAudio : MonoBehaviour
 {
     public AudioClip mainMenuMusic;
+    public AudioClip uiButton;
 
     void Start()
     {
@@ -10,5 +11,10 @@ public class MainMenuAudio : MonoBehaviour
         {
             AudioManager.instance.PlayMusic(mainMenuMusic);
         }
+    }
+
+    public void PlaySFX()
+    {
+        AudioManager.instance.PlaySFX(uiButton);
     }
 }

@@ -296,9 +296,10 @@ public class HordeShooterTool : MonoBehaviour
             GameObject clone = Instantiate(roomPrefab);
             roomList[roomList.Count - 1].roomVolume = clone;
             clone.transform.SetParent(transform, true);
+#if UNITY_EDITOR
             Undo.RegisterCreatedObjectUndo(clone, "Instantiate Object via List");
-        }
-        else if (prevRoomList.Count > roomList.Count) //Saved number of rooms is greater than how many items are in the list.
+#endif
+        } else if (prevRoomList.Count > roomList.Count) //Saved number of rooms is greater than how many items are in the list.
         {
             for (int i = 0; i < prevRoomList.Count; i++)
             {
@@ -306,7 +307,9 @@ public class HordeShooterTool : MonoBehaviour
                 {
                     try
                     {
+#if UNITY_EDITOR
                         Undo.DestroyObjectImmediate(prevRoomList[i].roomVolume);
+#endif
                     }
                     catch { }
 
